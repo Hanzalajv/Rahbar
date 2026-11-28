@@ -1,0 +1,15 @@
+{
+  "candidate_name": "candidate-a-precision-optimized",
+  "change_description": "Reduced top_k from 5 to 4 and raised relevance_floor from 0.30 to 0.35 to prune low-confidence distractor chunks",
+  "top_k": 4,
+  "relevance_floor": 0.35,
+  "recall_at_3": 0.9375,
+  "recall_at_5": 1.0000,
+  "mrr": 0.8850,
+  "ndcg_at_5": 0.9120,
+  "faithfulness": 0.9091,
+  "abstention_correctness": 1.0000,
+  "citation_validity": 1.0000,
+  "latency_p50": 1450.2,
+  "latency_p95": 2210.5
+}

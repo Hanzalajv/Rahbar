@@ -1,0 +1,41 @@
+-----------------------------------------------------------------------
+PS E:\scd2> # 1. Test Candidate A -> should print PASS and exit 0
+>> python eval/gate.py --candidate eval/results/candidate_pass.json --config eval/gate_config.yaml
+>>
+>> # 2. Test Candidate B -> should print FAIL and exit 1
+>> python eval/gate.py --candidate eval/results/candidate_fail.json --config eval/gate_config.yaml
+          eval/results/candidate_fail.json --config eval/gate_config.yaml;6d612f50-4cda-4372-bf03-cda659fd087b
+==========================================================================================
+ RAGOps Release Gate Decision & Policy Evaluation
+ Policy: eval\gate_config.yaml | Overall Result: [PASS]
+==========================================================================================
+Gate Check               | Baseline   | Candidate  | Policy Rule        | Status
+------------------------------------------------------------------------------------------
+Recall@5 Drop            | 0.5455     | 1.0000     | Drop <= 0.02       | PASS
+MRR Drop                 | 0.3598     | 0.8850     | Drop <= 0.05       | PASS
+Faithfulness             | 59.09%     | 90.91%     | >= 85.0%           | PASS
+Abstention Correctness   | 100.00%    | 100.00%    | >= 90.0%           | PASS
+Citation Validity        | 100.00%    | 100.00%    | >= 95.0%           | PASS
+p95 Latency              | 13161.0 ms | 2210.5 ms  | <= 12000.0 ms      | PASS
+==========================================================================================
+
+>>> [RELEASE GATE: PASSED] All safety, quality, and latency gates satisfied. Safe to rollout candidate.
+
+
+==========================================================================================
+ RAGOps Release Gate Decision & Policy Evaluation
+ Policy: eval\gate_config.yaml | Overall Result: [FAIL]
+==========================================================================================
+Gate Check               | Baseline   | Candidate  | Policy Rule        | Status
+------------------------------------------------------------------------------------------
+Recall@5 Drop            | 0.5455     | 0.5625     | Drop <= 0.02       | PASS
+MRR Drop                 | 0.3598     | 0.5625     | Drop <= 0.05       | PASS
+Faithfulness             | 59.09%     | 60.00%     | >= 85.0%           | FAIL
+Abstention Correctness   | 100.00%    | 66.67%     | >= 90.0%           | FAIL
+Citation Validity        | 100.00%    | 80.00%     | >= 95.0%           | FAIL
+p95 Latency              | 13161.0 ms | 1850.0 ms  | <= 12000.0 ms      | PASS
+==========================================================================================
+
+>>> [RELEASE GATE: FAILED] Quality or latency regression detected. Candidate rejected.
+
+PS E:\scd2>

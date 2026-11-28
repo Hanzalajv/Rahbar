@@ -140,7 +140,83 @@ curl -s -X POST "http://rahbar.local/api/ask" \
 
 ---
 
-## 6. Team & Authorship
+## 7. RAGOps Commands (Parts A to F)
+
+This section provides the exact CLI commands to execute and verify each RAGOps stage described in the reference paper (*Xu et al., 2026*).
+
+### Part A: Data Management: Verify & Incremental Update
+```bash
+# 1. Run Verification stage (Quality, Completeness, Recency, Uniqueness) on Batch B
+python indexer/pipeline/verify.py --corpus corpus/batch_b --quarantine corpus/quarantine
+
+# 2. Run Incremental Update demonstration (0 chunks on unchanged corpus, selective replacement, orphan pruning, archival & rollback)
+python scripts/demo_incremental.py
+```
+
+### Part B: Offline Testing Suite at Three Levels
+```bash
+# Run the complete 3-level evaluation suite twice with fixed seeds (seed=42) to evaluate stochasticity:
+# Level 1: Module Level (embedding separation, latency, determinism)
+# Level 2: Component Level (clean & noisy Recall@3/5, MRR, nDCG@5)
+# Level 3: End-to-End Level (faithfulness, abstention, citation validity, p50/p95 latency, LLM-Judge calibration)
+python eval/run_suite.py --golden eval/golden.jsonl --endpoint http://localhost:8000/api/ask
+```
+
+### Part C: Change Experiment & Release Gate
+```bash
+# Apply release gate against policy thresholds (exits 0 on PASS, 1 on FAIL):
+# 1. Candidate A (Precision-optimized configuration: PASS)
+python eval/gate.py --candidate eval/results/candidate_pass.json --config eval/gate_config.yaml
+
+# 2. Candidate B (Flawed configuration: FAIL)
+python eval/gate.py --candidate eval/results/candidate_fail.json --config eval/gate_config.yaml
+```
+
+### Part D: Observability, Traceability & Guardrails
+```bash
+# 1. Verify input & retrieval guardrails against prompt injection and Batch B poisoned chunks:
+python scripts/test_guardrail.py
+
+# 2. Inspect a specific trace record and reconstruct full prompt and evidence context:
+python scripts/trace_inspect.py 4122a8cd0cf7422b81ce292225461222
+
+# 3. Summarize trace logs and compute production KPIs (top-1 similarity distribution, abstention rate, cache hit rate, p95 latencies):
+python scripts/trace_summary.py --file traces/traces.jsonl --output-dir eval/results
+```
+
+### Part E: Query Drift & Coverage Checking
+```bash
+# 1. Check semantic query coverage of live queries against Golden Set (flags gap if < 85%):
+python eval/check_coverage.py --live eval/live_queries.jsonl --golden eval/golden.jsonl
+
+# 2. Close the coverage gap by appending targeted test questions for uncovered topic clusters and verify coverage rises >= 85%:
+python eval/close_gap.py --input-golden eval/golden.jsonl --expanded-golden eval/golden_expanded.jsonl --live eval/live_queries.jsonl
+```
+
+### Part F: Kubernetes Deployment & GitOps
+```bash
+# 1. Deploy Persistent Volume Claims for Data Lake and Results/Traces:
+kubectl apply -f k8s/base/pvc.yaml
+
+# 2. Deploy Release Gate Policy ConfigMap:
+kubectl apply -f k8s/base/gate-configmap.yaml
+
+# 3. Execute Document Ingestion Job:
+kubectl apply -f k8s/base/ingest-job.yaml
+kubectl wait --for=condition=complete job/rahbar-ingest-job -n rahbar --timeout=180s
+
+# 4. Execute Offline Evaluation Job:
+kubectl apply -f k8s/base/eval-job.yaml
+kubectl wait --for=condition=complete job/rahbar-eval-job -n rahbar --timeout=300s
+
+# 5. Demonstrate Rolling Update Rollback:
+kubectl rollout undo deployment api -n rahbar
+kubectl rollout status deployment api -n rahbar
+```
+
+---
+
+## 8. Team & Authorship
 
 - **Hanzala Ahsan** (`24i-3150` · `i243150@isb.nu.edu.pk`)
 - **Sawaira Fareed** (`24i-3043` · `i243043@isb.nu.edu.pk`)

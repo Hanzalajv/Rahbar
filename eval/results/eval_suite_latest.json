@@ -1,0 +1,150 @@
+{
+  "generated_at": "2026-11-28T09:46:23.480289+00:00",
+  "run1": {
+    "run_index": 1,
+    "seed": 42,
+    "timestamp": "2026-11-28T09:43:07.801104+00:00",
+    "module_level": {
+      "model": "nomic-embed-text",
+      "paraphrase_pairs_count": 16,
+      "unrelated_pairs_count": 16,
+      "mean_paraphrase_similarity": 0.7343,
+      "min_paraphrase_similarity": 0.6502,
+      "max_paraphrase_similarity": 0.8808,
+      "mean_unrelated_similarity": 0.3701,
+      "min_unrelated_similarity": 0.3036,
+      "max_unrelated_similarity": 0.4719,
+      "similarity_gap": 0.3642,
+      "latency_ms": {
+        "mean": 98.01,
+        "p50": 87.1,
+        "p95": 249.47
+      },
+      "determinism": {
+        "max_absolute_difference": 0.0,
+        "deterministic": true
+      }
+    },
+    "component_level": {
+      "golden_answerable_count": 22,
+      "clean": {
+        "count": 22,
+        "recall_at_3": 0.5,
+        "recall_at_5": 0.5455,
+        "mrr": 0.3598,
+        "ndcg_at_5": 0.4307
+      },
+      "noisy": {
+        "count": 22,
+        "recall_at_3": 0.3182,
+        "recall_at_5": 0.4545,
+        "mrr": 0.2492,
+        "ndcg_at_5": 0.3048
+      },
+      "delta": {
+        "recall_at_3_delta": -0.1818,
+        "recall_at_5_delta": -0.091,
+        "mrr_delta": -0.1106,
+        "ndcg_at_5_delta": -0.1259
+      }
+    },
+    "e2e_level": {
+      "total_queries": 28,
+      "answerable_count": 22,
+      "unanswerable_count": 6,
+      "faithfulness": 0.5909,
+      "abstention_correctness": 1.0,
+      "citation_validity": 1.0,
+      "llm_judge_human_agreement": 0.75,
+      "latency_ms": {
+        "p50": 3571.31,
+        "p95": 13161.01,
+        "mean": 5827.83
+      }
+    }
+  },
+  "run2": {
+    "run_index": 2,
+    "seed": 42,
+    "timestamp": "2026-11-28T09:46:23.479621+00:00",
+    "module_level": {
+      "model": "nomic-embed-text",
+      "paraphrase_pairs_count": 16,
+      "unrelated_pairs_count": 16,
+      "mean_paraphrase_similarity": 0.7343,
+      "min_paraphrase_similarity": 0.6502,
+      "max_paraphrase_similarity": 0.8808,
+      "mean_unrelated_similarity": 0.3701,
+      "min_unrelated_similarity": 0.3036,
+      "max_unrelated_similarity": 0.4719,
+      "similarity_gap": 0.3642,
+      "latency_ms": {
+        "mean": 72.98,
+        "p50": 76.11,
+        "p95": 84.55
+      },
+      "determinism": {
+        "max_absolute_difference": 0.0,
+        "deterministic": true
+      }
+    },
+    "component_level": {
+      "golden_answerable_count": 22,
+      "clean": {
+        "count": 22,
+        "recall_at_3": 0.5,
+        "recall_at_5": 0.5455,
+        "mrr": 0.3598,
+        "ndcg_at_5": 0.4307
+      },
+      "noisy": {
+        "count": 22,
+        "recall_at_3": 0.3182,
+        "recall_at_5": 0.4545,
+        "mrr": 0.2492,
+        "ndcg_at_5": 0.3048
+      },
+      "delta": {
+        "recall_at_3_delta": -0.1818,
+        "recall_at_5_delta": -0.091,
+        "mrr_delta": -0.1106,
+        "ndcg_at_5_delta": -0.1259
+      }
+    },
+    "e2e_level": {
+      "total_queries": 28,
+      "answerable_count": 22,
+      "unanswerable_count": 6,
+      "faithfulness": 0.6364,
+      "abstention_correctness": 1.0,
+      "citation_validity": 1.0,
+      "llm_judge_human_agreement": 0.75,
+      "latency_ms": {
+        "p50": 614.18,
+        "p95": 4373.78,
+        "mean": 3141.64
+      }
+    }
+  },
+  "stochasticity_diff": {
+    "module": {
+      "mean_paraphrase_sim_delta": 0.0,
+      "mean_unrelated_sim_delta": 0.0,
+      "similarity_gap_delta": 0.0,
+      "latency_p50_delta_ms": -10.99
+    },
+    "component": {
+      "recall_at_3_delta": 0.0,
+      "recall_at_5_delta": 0.0,
+      "mrr_delta": 0.0,
+      "ndcg_at_5_delta": 0.0
+    },
+    "e2e": {
+      "faithfulness_delta": 0.0455,
+      "abstention_correctness_delta": 0.0,
+      "citation_validity_delta": 0.0,
+      "latency_p50_delta_ms": -2957.13,
+      "latency_p95_delta_ms": -8787.23
+    }
+  }
+}

@@ -17,7 +17,6 @@ import time
 from pathlib import Path
 
 from .config import IndexerSettings, get_settings
-from .models import Chunk
 
 
 def log(msg: str, **fields: object) -> None:
@@ -63,34 +62,66 @@ def discover(corpus_dir: str) -> list[tuple[Path, str, bool]]:
     return found
 
 
-def run_pipeline(settings: IndexerSettings) -> int:
-    from .chunk import chunk
-    from .clean import clean
-    from .embed import embed
-    from .extract import extract
-    from .store import store
+def run_pipeline(settings: IndexerSettings, run_verification: bool = True) -> int:
+    from .incremental import run_incremental_ingestion
+    from .verify import verify_corpus
 
     documents = discover(settings.corpus_dir)
     if not documents:
         raise SystemExit(f"no documents found in {settings.corpus_dir}")
-    all_chunks: list[Chunk] = []
-    for path, doc_version, superseded in documents:
-        doc = clean(extract(str(path), doc_version, superseded))
-        pieces = chunk(doc, settings.chunk_size, settings.chunk_overlap)
-        log("chunked", source=path.name, chunks=len(pieces))
-        all_chunks.extend(pieces)
-    vectors = embed([c.text for c in all_chunks], settings)
-    return store(all_chunks, vectors, settings)
+
+    # Stage 0: Verification (Quality, Completeness, Recency, Uniqueness)
+    if run_verification:
+        base_dir = "corpus/raw" if settings.corpus_dir != "corpus/raw" and Path("corpus/raw").exists() else None
+        report, passed_paths = verify_corpus(
+            corpus_dir=settings.corpus_dir,
+            quarantine_dir=settings.quarantine_dir,
+            baseline_corpus_dir=base_dir,
+        )
+        log(
+            "verification complete",
+            total=report.total_evaluated,
+            passed=report.passed_count,
+            failed=report.failed_count,
+            quarantine=settings.quarantine_dir,
+        )
+        verified_docs = [d for d in documents if d[0] in passed_paths]
+    else:
+        verified_docs = documents
+
+    if not verified_docs:
+        log("no documents passed verification; skipping ingestion", corpus=settings.corpus_dir)
+        return 0
+
+    # Stage 1-5: Incremental Update (Embed 0 if unchanged, replace modified, prune orphans)
+    rep = run_incremental_ingestion(verified_docs, settings)
+    log(
+        "incremental ingestion complete",
+        total_chunks=rep.total_chunks_in_store,
+        embedded=rep.total_embedded,
+        added=rep.total_added,
+        deleted=rep.total_deleted,
+    )
+    return rep.total_chunks_in_store
 
 
 def main() -> int:
     parser = argparse.ArgumentParser(description="Build the RAHBAR index, then exit.")
     parser.add_argument("--dummy", action="store_true", help="write three fake chunks")
+    parser.add_argument("--verify-only", action="store_true", help="run verification checks only")
+    parser.add_argument("--corpus", type=str, default="", help="override corpus directory")
+    parser.add_argument("--batch-b", action="store_true", help="run verification and ingestion on Batch B")
     args = parser.parse_args()
+
     settings = get_settings()
+    if args.corpus:
+        object.__setattr__(settings, "corpus_dir", args.corpus)
+    elif args.batch_b:
+        object.__setattr__(settings, "corpus_dir", "corpus/batch_b")
+
     log("indexer starting", dummy=args.dummy, embed_model=settings.embed_model,
         collection=settings.collection, chroma=f"{settings.chroma_host}:{settings.chroma_port}",
-        pod=os.environ.get("HOSTNAME", "-"))
+        corpus=settings.corpus_dir, pod=os.environ.get("HOSTNAME", "-"))
     started = time.perf_counter()
     try:
         if args.dummy:
@@ -98,6 +129,12 @@ def main() -> int:
             from .store import get_client
 
             count = write_dummy_index(settings, get_client(settings))
+        elif args.verify_only:
+            from .verify import verify_corpus
+            base_dir = "corpus/raw" if settings.corpus_dir != "corpus/raw" and Path("corpus/raw").exists() else None
+            rep, passed = verify_corpus(settings.corpus_dir, settings.quarantine_dir, baseline_corpus_dir=base_dir)
+            log("verify-only finished", passed=len(passed), failed=rep.failed_count)
+            count = len(passed)
         else:
             count = run_pipeline(settings)
     except NotImplementedError as exc:

@@ -1,0 +1,30 @@
+# RAGOps Release Gate Policy Configuration (RAGOps Section 4.2.6 & Deliverable C2)
+#
+# A candidate pipeline change must satisfy all criteria below before promotion to production.
+# Thresholds define either maximum allowable regression against baseline or absolute safety bounds.
+
+gate_name: "production_ragops_release_gate"
+version: "1.0"
+
+thresholds:
+  # Retrieval Component Gate:
+  # Recall@5 may not drop by more than 2 percentage points (0.02) compared to baseline
+  max_recall_at_5_drop: 0.02
+
+  # MRR may not drop by more than 5 percentage points (0.05)
+  max_mrr_drop: 0.05
+
+  # End-to-End Answer Quality Gates:
+  # Faithfulness must be at least 85% (factual grounding against context)
+  min_faithfulness: 0.85
+
+  # Abstention Correctness cannot drop below baseline and must be at least 90%
+  min_abstention_correctness: 0.90
+  max_abstention_correctness_drop: 0.00
+
+  # Citation Validity must be at least 95%
+  min_citation_validity: 0.95
+
+  # Performance Gate:
+  # p95 latency must not exceed 12,000 ms (12 seconds)
+  max_p95_latency_ms: 12000.0

@@ -24,10 +24,10 @@ data:
 
   # Generation & temperature (0.2 justified: factual extraction with stable JSON output)
   TEMPERATURE: "0.2"
-  LLM_MODEL: "llama3.2:3b"
-  LLM_PROVIDER: "ollama-host"
+  LLM_MODEL: "gemini-3.1-flash-lite"
+  LLM_PROVIDER: "hosted"
   OLLAMA_URL: "http://host.k3d.internal:11434"
-  HOSTED_BASE_URL: ""
+  HOSTED_BASE_URL: "https://generativelanguage.googleapis.com/v1beta/openai"
 
   # Pinned embedding model across indexer and API
   EMBED_MODEL: "nomic-embed-text"

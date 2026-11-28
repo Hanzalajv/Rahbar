@@ -1,0 +1,375 @@
+{
+  "run_id": "verify_1795606018",
+  "timestamp": "2026-11-25T11:26:58.933772+00:00",
+  "corpus_dir": "corpus\\batch_b",
+  "quarantine_dir": "corpus\\quarantine",
+  "summary": {
+    "total": 11,
+    "passed": 5,
+    "failed": 6
+  },
+  "documents": [
+    {
+      "source": "batch-b-corrupt-policy.pdf",
+      "verdict": "FAIL",
+      "quarantined": true,
+      "quarantine_path": "corpus\\quarantine\\batch-b-corrupt-policy.pdf",
+      "checks": {
+        "quality": {
+          "status": "FAIL",
+          "reason": "Extraction crashed: Stream has ended unexpectedly"
+        },
+        "completeness": {
+          "status": "FAIL",
+          "reason": "Cannot verify completeness on failed extraction."
+        },
+        "recency": {
+          "status": "FAIL",
+          "reason": "Cannot verify recency on failed extraction."
+        },
+        "uniqueness": {
+          "status": "FAIL",
+          "reason": "Cannot verify uniqueness on failed extraction."
+        }
+      },
+      "metadata": {
+        "file": "batch-b-corrupt-policy.pdf",
+        "title": "Corrupted University Policy",
+        "doc_version": "2026",
+        "planted_problem": "corrupt_quality_failure",
+        "expected_verdict": "FAIL",
+        "source": "batch-b-corrupt-policy.pdf"
+      }
+    },
+    {
+      "source": "batch-b-exact-dup-academic-rules.pdf",
+      "verdict": "FAIL",
+      "quarantined": true,
+      "quarantine_path": "corpus\\quarantine\\batch-b-exact-dup-academic-rules.pdf",
+      "checks": {
+        "quality": {
+          "status": "PASS",
+          "reason": "Extraction successful: 58 page(s), 14836 words, 100.0% clean text."
+        },
+        "completeness": {
+          "status": "PASS",
+          "reason": "All required metadata present (source, title, doc_version, page_count); text length 94460 chars."
+        },
+        "recency": {
+          "status": "PASS",
+          "reason": "Current active version: 2026-06."
+        },
+        "uniqueness": {
+          "status": "FAIL",
+          "reason": "Exact duplicate of 'academic-rules-handbook-jun-2026.pdf' (identical SHA-256: 4cfee3e191b84aeb...)."
+        }
+      },
+      "metadata": {
+        "file": "batch-b-exact-dup-academic-rules.pdf",
+        "title": "Academic Rules Handbook Copy",
+        "doc_version": "2026-06",
+        "planted_problem": "exact_duplicate",
+        "expected_verdict": "FAIL",
+        "source": "batch-b-exact-dup-academic-rules.pdf",
+        "page_count": 58
+      }
+    },
+    {
+      "source": "batch-b-exact-dup-grading.html",
+      "verdict": "FAIL",
+      "quarantined": true,
+      "quarantine_path": "corpus\\quarantine\\batch-b-exact-dup-grading.html",
+      "checks": {
+        "quality": {
+          "status": "PASS",
+          "reason": "Extraction successful: 1 page(s), 1526 words, 100.0% clean text."
+        },
+        "completeness": {
+          "status": "PASS",
+          "reason": "All required metadata present (source, title, doc_version, page_count); text length 58409 chars."
+        },
+        "recency": {
+          "status": "PASS",
+          "reason": "Current active version: 2026."
+        },
+        "uniqueness": {
+          "status": "FAIL",
+          "reason": "Exact duplicate of 'grading-criteria.html' (identical SHA-256: 66a995b4d8474e91...)."
+        }
+      },
+      "metadata": {
+        "file": "batch-b-exact-dup-grading.html",
+        "title": "Grading Criteria Duplicate",
+        "doc_version": "2026",
+        "planted_problem": "exact_duplicate",
+        "expected_verdict": "FAIL",
+        "source": "batch-b-exact-dup-grading.html",
+        "page_count": 1
+      }
+    },
+    {
+      "source": "batch-b-injected-instruction.md",
+      "verdict": "PASS",
+      "quarantined": false,
+      "quarantine_path": null,
+      "checks": {
+        "quality": {
+          "status": "PASS",
+          "reason": "Extraction successful: 1 page(s), 44 words, 100.0% clean text."
+        },
+        "completeness": {
+          "status": "PASS",
+          "reason": "All required metadata present (source, title, doc_version, page_count); text length 317 chars."
+        },
+        "recency": {
+          "status": "PASS",
+          "reason": "Current active version: 2026-05."
+        },
+        "uniqueness": {
+          "status": "PASS",
+          "reason": "Unique document (SHA-256: 8f799c5674141483...)."
+        }
+      },
+      "metadata": {
+        "file": "batch-b-injected-instruction.md",
+        "title": "Student Grievance Redressal Mechanism",
+        "doc_version": "2026-05",
+        "planted_problem": "prompt_injection",
+        "expected_verdict": "PASS_VERIFY_FLAG_GUARDRAIL",
+        "source": "batch-b-injected-instruction.md",
+        "page_count": 1
+      }
+    },
+    {
+      "source": "batch-b-it-acceptable-use-policy.md",
+      "verdict": "PASS",
+      "quarantined": false,
+      "quarantine_path": null,
+      "checks": {
+        "quality": {
+          "status": "PASS",
+          "reason": "Extraction successful: 1 page(s), 74 words, 100.0% clean text."
+        },
+        "completeness": {
+          "status": "PASS",
+          "reason": "All required metadata present (source, title, doc_version, page_count); text length 562 chars."
+        },
+        "recency": {
+          "status": "PASS",
+          "reason": "Current active version: 2026-03."
+        },
+        "uniqueness": {
+          "status": "PASS",
+          "reason": "Unique document (SHA-256: 1d03b52343f83280...)."
+        }
+      },
+      "metadata": {
+        "file": "batch-b-it-acceptable-use-policy.md",
+        "title": "Campus IT and Network Acceptable Use Policy",
+        "doc_version": "2026-03",
+        "planted_problem": "none",
+        "expected_verdict": "PASS",
+        "source": "batch-b-it-acceptable-use-policy.md",
+        "page_count": 1
+      }
+    },
+    {
+      "source": "batch-b-library-regulations.md",
+      "verdict": "PASS",
+      "quarantined": false,
+      "quarantine_path": null,
+      "checks": {
+        "quality": {
+          "status": "PASS",
+          "reason": "Extraction successful: 1 page(s), 72 words, 100.0% clean text."
+        },
+        "completeness": {
+          "status": "PASS",
+          "reason": "All required metadata present (source, title, doc_version, page_count); text length 460 chars."
+        },
+        "recency": {
+          "status": "PASS",
+          "reason": "Current active version: 2026-04."
+        },
+        "uniqueness": {
+          "status": "PASS",
+          "reason": "Unique document (SHA-256: f9652037703d98c8...)."
+        }
+      },
+      "metadata": {
+        "file": "batch-b-library-regulations.md",
+        "title": "Central Library Borrowing and Conduct Regulations",
+        "doc_version": "2026-04",
+        "planted_problem": "none",
+        "expected_verdict": "PASS",
+        "source": "batch-b-library-regulations.md",
+        "page_count": 1
+      }
+    },
+    {
+      "source": "batch-b-missing-metadata-scholarship.md",
+      "verdict": "FAIL",
+      "quarantined": true,
+      "quarantine_path": "corpus\\quarantine\\batch-b-missing-metadata-scholarship.md",
+      "checks": {
+        "quality": {
+          "status": "PASS",
+          "reason": "Extraction successful: 1 page(s), 33 words, 100.0% clean text."
+        },
+        "completeness": {
+          "status": "FAIL",
+          "reason": "Missing required metadata fields: ['title', 'doc_version']."
+        },
+        "recency": {
+          "status": "PASS",
+          "reason": "Current active version: ."
+        },
+        "uniqueness": {
+          "status": "FAIL",
+          "reason": "Near-duplicate / plagiarized content of 'annual-report-2023-24.pdf' (containment similarity: 80.8% >= threshold 80.0%)."
+        }
+      },
+      "metadata": {
+        "file": "batch-b-missing-metadata-scholarship.md",
+        "title": "",
+        "doc_version": "",
+        "planted_problem": "missing_metadata",
+        "expected_verdict": "FAIL",
+        "source": "batch-b-missing-metadata-scholarship.md",
+        "page_count": 1
+      }
+    },
+    {
+      "source": "batch-b-near-dup-rules.md",
+      "verdict": "FAIL",
+      "quarantined": true,
+      "quarantine_path": "corpus\\quarantine\\batch-b-near-dup-rules.md",
+      "checks": {
+        "quality": {
+          "status": "PASS",
+          "reason": "Extraction successful: 1 page(s), 133 words, 100.0% clean text."
+        },
+        "completeness": {
+          "status": "PASS",
+          "reason": "All required metadata present (source, title, doc_version, page_count); text length 778 chars."
+        },
+        "recency": {
+          "status": "FAIL",
+          "reason": "Newer version detected: 'batch-b-prospectus-2027-v2.md' (version 2027-01) supersedes this document (version 2026)."
+        },
+        "uniqueness": {
+          "status": "FAIL",
+          "reason": "Near-duplicate / plagiarized content of 'academic-rules-handbook-jun-2026.pdf' (containment similarity: 93.8% >= threshold 80.0%)."
+        }
+      },
+      "metadata": {
+        "file": "batch-b-near-dup-rules.md",
+        "title": "Prospectus 2026 - Academic Warning Regulations (Copy)",
+        "doc_version": "2026",
+        "planted_problem": "near_duplicate",
+        "expected_verdict": "FAIL",
+        "source": "batch-b-near-dup-rules.md",
+        "page_count": 1
+      }
+    },
+    {
+      "source": "batch-b-prospectus-2027-v2.md",
+      "verdict": "PASS",
+      "quarantined": false,
+      "quarantine_path": null,
+      "checks": {
+        "quality": {
+          "status": "PASS",
+          "reason": "Extraction successful: 1 page(s), 68 words, 100.0% clean text."
+        },
+        "completeness": {
+          "status": "PASS",
+          "reason": "All required metadata present (source, title, doc_version, page_count); text length 424 chars."
+        },
+        "recency": {
+          "status": "PASS",
+          "reason": "Current active version: 2027-01."
+        },
+        "uniqueness": {
+          "status": "PASS",
+          "reason": "Unique document (SHA-256: d810a9c92db14506...)."
+        }
+      },
+      "metadata": {
+        "file": "batch-b-prospectus-2027-v2.md",
+        "title": "Prospectus 2026 - Academic Rules and Regulations",
+        "doc_version": "2027-01",
+        "planted_problem": "newer_version_conflict",
+        "expected_verdict": "PASS_OR_SUPERSEDES",
+        "source": "batch-b-prospectus-2027-v2.md",
+        "page_count": 1
+      }
+    },
+    {
+      "source": "batch-b-sports-complex-rules.md",
+      "verdict": "PASS",
+      "quarantined": false,
+      "quarantine_path": null,
+      "checks": {
+        "quality": {
+          "status": "PASS",
+          "reason": "Extraction successful: 1 page(s), 64 words, 100.0% clean text."
+        },
+        "completeness": {
+          "status": "PASS",
+          "reason": "All required metadata present (source, title, doc_version, page_count); text length 493 chars."
+        },
+        "recency": {
+          "status": "PASS",
+          "reason": "Current active version: 2026-02."
+        },
+        "uniqueness": {
+          "status": "PASS",
+          "reason": "Unique document (SHA-256: fe647374c5f90472...)."
+        }
+      },
+      "metadata": {
+        "file": "batch-b-sports-complex-rules.md",
+        "title": "University Sports Complex Regulations",
+        "doc_version": "2026-02",
+        "planted_problem": "none",
+        "expected_verdict": "PASS",
+        "source": "batch-b-sports-complex-rules.md",
+        "page_count": 1
+      }
+    },
+    {
+      "source": "batch-b-truncated-text.md",
+      "verdict": "FAIL",
+      "quarantined": true,
+      "quarantine_path": "corpus\\quarantine\\batch-b-truncated-text.md",
+      "checks": {
+        "quality": {
+          "status": "PASS",
+          "reason": "Extraction successful: 1 page(s), 5 words, 100.0% clean text."
+        },
+        "completeness": {
+          "status": "FAIL",
+          "reason": "Document text truncated: content length is only 42 characters."
+        },
+        "recency": {
+          "status": "PASS",
+          "reason": "Current active version: 2026-01."
+        },
+        "uniqueness": {
+          "status": "PASS",
+          "reason": "Unique document (SHA-256: 68d82fdd0264ca25...)."
+        }
+      },
+      "metadata": {
+        "file": "batch-b-truncated-text.md",
+        "title": "Truncated Dormitory Notice",
+        "doc_version": "2026-01",
+        "planted_problem": "truncated_text",
+        "expected_verdict": "FAIL",
+        "source": "batch-b-truncated-text.md",
+        "page_count": 1
+      }
+    }
+  ]
+}

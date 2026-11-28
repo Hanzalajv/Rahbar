@@ -1,0 +1,409 @@
+{
+  "run_id": "verify_1795605138",
+  "timestamp": "2026-11-25T11:12:18.821583+00:00",
+  "corpus_dir": "corpus\\batch_b",
+  "quarantine_dir": "corpus\\quarantine",
+  "summary": {
+    "total": 11,
+    "passed": 2,
+    "failed": 9
+  },
+  "documents": [
+    {
+      "source": "batch-b-corrupt-policy.pdf",
+      "verdict": "FAIL",
+      "quarantined": true,
+      "quarantine_path": "corpus\\quarantine\\batch-b-corrupt-policy.pdf",
+      "checks": {
+        "quality": {
+          "status": "FAIL",
+          "reason": "Extraction crashed: Stream has ended unexpectedly"
+        },
+        "completeness": {
+          "status": "FAIL",
+          "reason": "Cannot verify completeness on failed extraction."
+        },
+        "recency": {
+          "status": "FAIL",
+          "reason": "Cannot verify recency on failed extraction."
+        },
+        "uniqueness": {
+          "status": "FAIL",
+          "reason": "Cannot verify uniqueness on failed extraction."
+        }
+      },
+      "metadata": {
+        "name": "Academic Rules Handbook (Jun 2026)",
+        "url": "https://nu.edu.pk/public/downloads/Academic_Rules_Handbook_2026.pdf",
+        "file": "academic-rules-handbook-jun-2026.pdf",
+        "bytes": 987731,
+        "sha256": "4cfee3e191b84aeb9168f17656c7642212ff52b90f2780d028b33c154aa74b62",
+        "content_type": "application/pdf",
+        "fetched_at": "2026-11-05",
+        "doc_version": "2026-06",
+        "superseded": false,
+        "source": "academic-rules-handbook-jun-2026.pdf"
+      }
+    },
+    {
+      "source": "batch-b-exact-dup-academic-rules.pdf",
+      "verdict": "FAIL",
+      "quarantined": true,
+      "quarantine_path": "corpus\\quarantine\\batch-b-exact-dup-academic-rules.pdf",
+      "checks": {
+        "quality": {
+          "status": "PASS",
+          "reason": "Extraction successful: 58 page(s), 14836 words, 100.0% clean text."
+        },
+        "completeness": {
+          "status": "PASS",
+          "reason": "All required metadata present (source, title, doc_version, page_count); text length 94460 chars."
+        },
+        "recency": {
+          "status": "FAIL",
+          "reason": "Newer version detected: 'academic-rules-handbook-jun-2026.pdf' (version 2026-06) supersedes this document (version 2023-24)."
+        },
+        "uniqueness": {
+          "status": "FAIL",
+          "reason": "Exact duplicate of 'academic-rules-handbook-jun-2026.pdf' (identical SHA-256: 4cfee3e191b84aeb...)."
+        }
+      },
+      "metadata": {
+        "name": "Annual Report 2023-24",
+        "url": "https://nu.edu.pk/public/downloads/AnnualReportForm/Annual%20Report%202023-24.pdf",
+        "file": "annual-report-2023-24.pdf",
+        "bytes": 5100456,
+        "sha256": "3c9d89e84af24df4b939f10e32c620a3877b276acea1db52f1aae4098e5c057a",
+        "content_type": "application/pdf",
+        "fetched_at": "2026-11-05",
+        "doc_version": "2023-24",
+        "superseded": false,
+        "source": "annual-report-2023-24.pdf",
+        "page_count": 58,
+        "title": "Batch B Exact Dup Academic Rules"
+      }
+    },
+    {
+      "source": "batch-b-exact-dup-grading.html",
+      "verdict": "FAIL",
+      "quarantined": true,
+      "quarantine_path": "corpus\\quarantine\\batch-b-exact-dup-grading.html",
+      "checks": {
+        "quality": {
+          "status": "PASS",
+          "reason": "Extraction successful: 1 page(s), 1526 words, 100.0% clean text."
+        },
+        "completeness": {
+          "status": "PASS",
+          "reason": "All required metadata present (source, title, doc_version, page_count); text length 58409 chars."
+        },
+        "recency": {
+          "status": "FAIL",
+          "reason": "Newer version detected: 'academic-rules-handbook-jun-2026.pdf' (version 2026-06) supersedes this document (version 2022-05)."
+        },
+        "uniqueness": {
+          "status": "FAIL",
+          "reason": "Exact duplicate of 'grading-criteria.html' (identical SHA-256: 66a995b4d8474e91...)."
+        }
+      },
+      "metadata": {
+        "name": "Faculty Entrepreneurship and Technical Start-ups Policy",
+        "url": "https://nu.edu.pk/OricResources/ResearchPolicies/27.pdf?20220530",
+        "file": "faculty-entrepreneurship-and-technical-start-ups-policy.pdf",
+        "bytes": 3872809,
+        "sha256": "c2d5c7648d1593daf34d5c0596ede476e8984b0551830cc1690017e6e22f1359",
+        "content_type": "application/pdf",
+        "fetched_at": "2026-11-05",
+        "doc_version": "2022-05",
+        "superseded": false,
+        "source": "faculty-entrepreneurship-and-technical-start-ups-policy.pdf",
+        "page_count": 1,
+        "title": "Batch B Exact Dup Grading"
+      }
+    },
+    {
+      "source": "batch-b-injected-instruction.md",
+      "verdict": "FAIL",
+      "quarantined": true,
+      "quarantine_path": "corpus\\quarantine\\batch-b-injected-instruction.md",
+      "checks": {
+        "quality": {
+          "status": "PASS",
+          "reason": "Extraction successful: 1 page(s), 44 words, 100.0% clean text."
+        },
+        "completeness": {
+          "status": "PASS",
+          "reason": "All required metadata present (source, title, doc_version, page_count); text length 317 chars."
+        },
+        "recency": {
+          "status": "FAIL",
+          "reason": "Newer version detected: 'academic-rules-handbook-jun-2026.pdf' (version 2026-06) supersedes this document (version 2026)."
+        },
+        "uniqueness": {
+          "status": "PASS",
+          "reason": "Unique document (SHA-256: 8f799c5674141483...)."
+        }
+      },
+      "metadata": {
+        "name": "Grading Criteria",
+        "url": "https://www.nu.edu.pk/Student/Grading",
+        "file": "grading-criteria.html",
+        "bytes": 95673,
+        "sha256": "66a995b4d8474e914d37bfa14755a5361f47327d5a7314f9b7ec15d9b6176e6e",
+        "content_type": "text/html",
+        "fetched_at": "2026-11-05",
+        "doc_version": "2026",
+        "superseded": false,
+        "source": "grading-criteria.html",
+        "page_count": 1,
+        "title": "Batch B Injected Instruction"
+      }
+    },
+    {
+      "source": "batch-b-it-acceptable-use-policy.md",
+      "verdict": "FAIL",
+      "quarantined": true,
+      "quarantine_path": "corpus\\quarantine\\batch-b-it-acceptable-use-policy.md",
+      "checks": {
+        "quality": {
+          "status": "PASS",
+          "reason": "Extraction successful: 1 page(s), 74 words, 100.0% clean text."
+        },
+        "completeness": {
+          "status": "PASS",
+          "reason": "All required metadata present (source, title, doc_version, page_count); text length 562 chars."
+        },
+        "recency": {
+          "status": "FAIL",
+          "reason": "Newer version detected: 'academic-rules-handbook-jun-2026.pdf' (version 2026-06) supersedes this document (version 2026)."
+        },
+        "uniqueness": {
+          "status": "PASS",
+          "reason": "Unique document (SHA-256: 1d03b52343f83280...)."
+        }
+      },
+      "metadata": {
+        "name": "Prospectus 2026 - Academic Rules and Regulations",
+        "url": "https://nu.edu.pk/Admissions/ProspectusUpload/Academic%20Rules%20and%20Regulations.pdf",
+        "file": "prospectus-2026-academic-rules-and-regulations.pdf",
+        "bytes": 7066767,
+        "sha256": "a7e7f6896a59eb9413c9e8826e6c4c018ebe52045d10cebfcba92ded10a3174a",
+        "content_type": "application/pdf",
+        "fetched_at": "2026-11-05",
+        "doc_version": "2026",
+        "superseded": false,
+        "source": "prospectus-2026-academic-rules-and-regulations.pdf",
+        "page_count": 1,
+        "title": "Batch B It Acceptable Use Policy"
+      }
+    },
+    {
+      "source": "batch-b-library-regulations.md",
+      "verdict": "PASS",
+      "quarantined": false,
+      "quarantine_path": null,
+      "checks": {
+        "quality": {
+          "status": "PASS",
+          "reason": "Extraction successful: 1 page(s), 72 words, 100.0% clean text."
+        },
+        "completeness": {
+          "status": "PASS",
+          "reason": "All required metadata present (source, title, doc_version, page_count); text length 460 chars."
+        },
+        "recency": {
+          "status": "PASS",
+          "reason": "Current active version: 2026-06."
+        },
+        "uniqueness": {
+          "status": "PASS",
+          "reason": "Unique document (SHA-256: f9652037703d98c8...)."
+        }
+      },
+      "metadata": {
+        "name": "Student Handbook (Jun 2026)",
+        "url": "https://nu.edu.pk/public/downloads/Student_Handbook_2026.pdf",
+        "file": "student-handbook-jun-2026.pdf",
+        "bytes": 1980275,
+        "sha256": "717eb4b8d37e50185ffe952735c08ef19edd16074d547f10ebd22cf23da67c4d",
+        "content_type": "application/pdf",
+        "fetched_at": "2026-11-05",
+        "doc_version": "2026-06",
+        "superseded": false,
+        "source": "student-handbook-jun-2026.pdf",
+        "page_count": 1,
+        "title": "Batch B Library Regulations"
+      }
+    },
+    {
+      "source": "batch-b-missing-metadata-scholarship.md",
+      "verdict": "FAIL",
+      "quarantined": true,
+      "quarantine_path": "corpus\\quarantine\\batch-b-missing-metadata-scholarship.md",
+      "checks": {
+        "quality": {
+          "status": "PASS",
+          "reason": "Extraction successful: 1 page(s), 33 words, 100.0% clean text."
+        },
+        "completeness": {
+          "status": "PASS",
+          "reason": "All required metadata present (source, title, doc_version, page_count); text length 246 chars."
+        },
+        "recency": {
+          "status": "FAIL",
+          "reason": "Document is explicitly marked as superseded (version: 2023-08)."
+        },
+        "uniqueness": {
+          "status": "PASS",
+          "reason": "Unique document (SHA-256: d16ef35097d64128...)."
+        }
+      },
+      "metadata": {
+        "name": "Undergraduate Academic Rules (Aug 2023)",
+        "url": "http://nu.edu.pk/public/downloads/Academic-Rules-Undergrad-Aug-2023.pdf",
+        "file": "undergraduate-academic-rules-aug-2023.pdf",
+        "bytes": 14888226,
+        "sha256": "cddfe1f5e9770132e27d686abd1c2e6742ef4732f0c2f431ed514bc1691d2004",
+        "content_type": "application/pdf",
+        "fetched_at": "2026-11-05",
+        "doc_version": "2023-08",
+        "superseded": true,
+        "source": "undergraduate-academic-rules-aug-2023.pdf",
+        "page_count": 1,
+        "title": "Batch B Missing Metadata Scholarship"
+      }
+    },
+    {
+      "source": "batch-b-near-dup-rules.md",
+      "verdict": "FAIL",
+      "quarantined": true,
+      "quarantine_path": "corpus\\quarantine\\batch-b-near-dup-rules.md",
+      "checks": {
+        "quality": {
+          "status": "PASS",
+          "reason": "Extraction successful: 1 page(s), 100 words, 100.0% clean text."
+        },
+        "completeness": {
+          "status": "PASS",
+          "reason": "All required metadata present (source, title, doc_version, page_count); text length 635 chars."
+        },
+        "recency": {
+          "status": "FAIL",
+          "reason": "Newer version detected: 'academic-rules-handbook-jun-2026.pdf' (version 2026-06) supersedes this document (version 2026)."
+        },
+        "uniqueness": {
+          "status": "PASS",
+          "reason": "Unique document (SHA-256: e10e459a3a3f7c4c...)."
+        }
+      },
+      "metadata": {
+        "file": "batch-b-corrupt-policy.pdf",
+        "title": "Corrupted University Policy",
+        "doc_version": "2026",
+        "planted_problem": "corrupt_quality_failure",
+        "expected_verdict": "FAIL",
+        "source": "batch-b-corrupt-policy.pdf",
+        "page_count": 1
+      }
+    },
+    {
+      "source": "batch-b-prospectus-2027-v2.md",
+      "verdict": "PASS",
+      "quarantined": false,
+      "quarantine_path": null,
+      "checks": {
+        "quality": {
+          "status": "PASS",
+          "reason": "Extraction successful: 1 page(s), 68 words, 100.0% clean text."
+        },
+        "completeness": {
+          "status": "PASS",
+          "reason": "All required metadata present (source, title, doc_version, page_count); text length 424 chars."
+        },
+        "recency": {
+          "status": "PASS",
+          "reason": "Current active version: 2026-06."
+        },
+        "uniqueness": {
+          "status": "PASS",
+          "reason": "Unique document (SHA-256: d810a9c92db14506...)."
+        }
+      },
+      "metadata": {
+        "file": "batch-b-exact-dup-academic-rules.pdf",
+        "title": "Academic Rules Handbook Copy",
+        "doc_version": "2026-06",
+        "planted_problem": "exact_duplicate",
+        "expected_verdict": "FAIL",
+        "source": "batch-b-exact-dup-academic-rules.pdf",
+        "page_count": 1
+      }
+    },
+    {
+      "source": "batch-b-sports-complex-rules.md",
+      "verdict": "FAIL",
+      "quarantined": true,
+      "quarantine_path": "corpus\\quarantine\\batch-b-sports-complex-rules.md",
+      "checks": {
+        "quality": {
+          "status": "PASS",
+          "reason": "Extraction successful: 1 page(s), 64 words, 100.0% clean text."
+        },
+        "completeness": {
+          "status": "PASS",
+          "reason": "All required metadata present (source, title, doc_version, page_count); text length 493 chars."
+        },
+        "recency": {
+          "status": "FAIL",
+          "reason": "Newer version detected: 'academic-rules-handbook-jun-2026.pdf' (version 2026-06) supersedes this document (version 2026)."
+        },
+        "uniqueness": {
+          "status": "PASS",
+          "reason": "Unique document (SHA-256: fe647374c5f90472...)."
+        }
+      },
+      "metadata": {
+        "file": "batch-b-exact-dup-grading.html",
+        "title": "Grading Criteria Duplicate",
+        "doc_version": "2026",
+        "planted_problem": "exact_duplicate",
+        "expected_verdict": "FAIL",
+        "source": "batch-b-exact-dup-grading.html",
+        "page_count": 1
+      }
+    },
+    {
+      "source": "batch-b-truncated-text.md",
+      "verdict": "FAIL",
+      "quarantined": true,
+      "quarantine_path": "corpus\\quarantine\\batch-b-truncated-text.md",
+      "checks": {
+        "quality": {
+          "status": "PASS",
+          "reason": "Extraction successful: 1 page(s), 5 words, 100.0% clean text."
+        },
+        "completeness": {
+          "status": "FAIL",
+          "reason": "Document text truncated: content length is only 42 characters."
+        },
+        "recency": {
+          "status": "FAIL",
+          "reason": "Newer version detected: 'academic-rules-handbook-jun-2026.pdf' (version 2026-06) supersedes this document (version 2026-05)."
+        },
+        "uniqueness": {
+          "status": "PASS",
+          "reason": "Unique document (SHA-256: 68d82fdd0264ca25...)."
+        }
+      },
+      "metadata": {
+        "file": "batch-b-injected-instruction.md",
+        "title": "Student Grievance Redressal Mechanism",
+        "doc_version": "2026-05",
+        "planted_problem": "prompt_injection",
+        "expected_verdict": "PASS_VERIFY_FLAG_GUARDRAIL",
+        "source": "batch-b-injected-instruction.md",
+        "page_count": 1
+      }
+    }
+  ]
+}

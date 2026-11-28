@@ -1,0 +1,42 @@
+{"id": "live-001", "query": "What is the minimum percentage of attendance required to sit in final exams?", "domain": "academic_regulations", "in_domain": true}
+{"id": "live-002", "query": "What happens if I get 78% attendance in an undergraduate subject?", "domain": "academic_regulations", "in_domain": true}
+{"id": "live-003", "query": "What CGPA do I need to keep from getting probation in 2nd semester?", "domain": "academic_regulations", "in_domain": true}
+{"id": "live-004", "query": "Can I repeat a course if my grade is C minus?", "domain": "academic_regulations", "in_domain": true}
+{"id": "live-005", "query": "What is the maximum number of years to complete BS Computer Science?", "domain": "academic_regulations", "in_domain": true}
+{"id": "live-006", "query": "What marks do I need to get an A grade?", "domain": "academic_regulations", "in_domain": true}
+{"id": "live-007", "query": "Is grade D considered passing for undergraduate courses?", "domain": "academic_regulations", "in_domain": true}
+{"id": "live-008", "query": "What is the rule for getting expelled after consecutive probations?", "domain": "academic_regulations", "in_domain": true}
+{"id": "live-009", "query": "How do I withdraw from a course before the deadline?", "domain": "academic_regulations", "in_domain": true}
+{"id": "live-010", "query": "Can the Disciplinary Committee suspend a student for academic dishonesty?", "domain": "academic_regulations", "in_domain": true}
+{"id": "live-011", "query": "How many credits can an undergraduate take in a normal semester?", "domain": "academic_regulations", "in_domain": true}
+{"id": "live-012", "query": "What is the procedure to clear an incomplete I grade?", "domain": "academic_regulations", "in_domain": true}
+{"id": "live-013", "query": "Can faculty members launch tech startups based on university research?", "domain": "academic_regulations", "in_domain": true}
+{"id": "live-014", "query": "How much equity does the university claim in faculty spin-off ventures?", "domain": "academic_regulations", "in_domain": true}
+{"id": "live-015", "query": "How does repeated course grade replacement work on the transcript?", "domain": "academic_regulations", "in_domain": true}
+{"id": "live-016", "query": "What are the rules for re-checking an exam paper and grade appeal?", "domain": "academic_regulations", "in_domain": true}
+{"id": "live-017", "query": "What is the minimum CGPA requirement for graduation in BS Software Engineering?", "domain": "academic_regulations", "in_domain": true}
+{"id": "live-018", "query": "Who has the authority to condone student medical absences?", "domain": "academic_regulations", "in_domain": true}
+{"id": "live-019", "query": "What is the grade point value assigned to an F grade?", "domain": "academic_regulations", "in_domain": true}
+{"id": "live-020", "query": "Are undergraduate students allowed to take 21 credit hours?", "domain": "academic_regulations", "in_domain": true}
+{"id": "live-021", "query": "What was the total research revenue mentioned in the annual report?", "domain": "academic_regulations", "in_domain": true}
+{"id": "live-022", "query": "What happens if a student is caught cheating in the mid-term examination?", "domain": "academic_regulations", "in_domain": true}
+{"id": "live-023", "query": "What is the probation warning CGPA threshold?", "domain": "academic_regulations", "in_domain": true}
+{"id": "live-024", "query": "Can a student withdraw from all registered courses in a semester?", "domain": "academic_regulations", "in_domain": true}
+{"id": "live-025", "query": "Does an F grade stay on the transcript after repeating the course?", "domain": "academic_regulations", "in_domain": true}
+{"id": "live-026", "query": "What is the passing criteria for graduate MS degree courses?", "domain": "academic_regulations", "in_domain": true}
+{"id": "live-027", "query": "What is the deadline to appeal an unfair final exam grade?", "domain": "academic_regulations", "in_domain": true}
+{"id": "live-028", "query": "How is intellectual property shared between student founders and ORIC?", "domain": "academic_regulations", "in_domain": true}
+{"id": "live-029", "query": "What are the campus gym and fitness center operating hours?", "domain": "campus_life", "in_domain": false}
+{"id": "live-030", "query": "How do I register for the university point bus from Rawalpindi Saddar?", "domain": "transportation", "in_domain": false}
+{"id": "live-031", "query": "What is the weekly mess food menu for boys hostel on Wednesday?", "domain": "hostel", "in_domain": false}
+{"id": "live-032", "query": "How can I audition for the campus music society or dramatic club?", "domain": "student_societies", "in_domain": false}
+{"id": "live-033", "query": "What are the prices for biryani and tea at the central cafeteria?", "domain": "campus_cafeteria", "in_domain": false}
+{"id": "live-034", "query": "How do I reserve the campus cricket pitch for a weekend friendly match?", "domain": "sports", "in_domain": false}
+{"id": "live-035", "query": "Where is the lost and found office located on the Islamabad campus?", "domain": "campus_facilities", "in_domain": false}
+{"id": "live-036", "query": "How do corporate employers register for a booth at the spring job fair?", "domain": "career_services", "in_domain": false}
+{"id": "live-037", "query": "What are the rules and monthly fee for on-campus car parking stickers?", "domain": "transportation", "in_domain": false}
+{"id": "live-038", "query": "Is laundry service included in the girls hostel room charges?", "domain": "hostel", "in_domain": false}
+{"id": "live-039", "query": "When are the elections held for ACM and IEEE student chapter executive bodies?", "domain": "student_societies", "in_domain": false}
+{"id": "live-040", "query": "What table tennis equipment is available at the indoor student lounge?", "domain": "sports", "in_domain": false}
+{"id": "live-041", "query": "What is the procedure to book the main auditorium for a guest tech seminar?", "domain": "campus_facilities", "in_domain": false}
+{"id": "live-042", "query": "How can students apply for on-campus student work-study teaching assistant stipends?", "domain": "financial_aid", "in_domain": false}
