@@ -1,0 +1,47 @@
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: rahbar-ingest-job
+  namespace: rahbar
+  labels:
+    app.kubernetes.io/name: rahbar
+    app.kubernetes.io/component: indexer
+spec:
+  backoffLimit: 2
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/name: rahbar
+        app.kubernetes.io/component: indexer
+    spec:
+      restartPolicy: OnFailure
+      hostAliases:
+        - ip: "172.27.0.1"
+          hostnames:
+            - "host.k3d.internal"
+            - "host.minikube.internal"
+      containers:
+        - name: indexer
+          image: rahbar-indexer:latest
+          imagePullPolicy: IfNotPresent
+          envFrom:
+            - configMapRef:
+                name: rahbar-config
+          env:
+            - name: CORPUS_DIR
+              value: "/corpus"
+            - name: CHROMA_HOST
+              value: "chroma"
+            - name: CHROMA_PORT
+              value: "8000"
+          volumeMounts:
+            - name: datalake
+              mountPath: /corpus
+            - name: quarantine
+              mountPath: /corpus/quarantine
+      volumes:
+        - name: datalake
+          persistentVolumeClaim:
+            claimName: rahbar-datalake-pvc
+        - name: quarantine
+          emptyDir: {}

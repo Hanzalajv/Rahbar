@@ -1,0 +1,6 @@
+{
+  "quality": "Extraction crashed: Stream has ended unexpectedly",
+  "completeness": "Cannot verify completeness on failed extraction.",
+  "recency": "Cannot verify recency on failed extraction.",
+  "uniqueness": "Cannot verify uniqueness on failed extraction."
+}

@@ -1,0 +1,15 @@
+{
+  "version": 1,
+  "documents": {
+    "policy_alpha.md": {
+      "content_hash": "4e14d5992b061485eff0ecd2d9dae8536eca57f9f2c13b3234e97d0a2cbcb358",
+      "doc_version": "2026-02",
+      "chunk_count": 1,
+      "chunk_ids": [
+        "policy-alpha-md-p001-c0001"
+      ],
+      "superseded": false,
+      "updated_at": "2026-11-28T10:20:53.567515+00:00"
+    }
+  }
+}

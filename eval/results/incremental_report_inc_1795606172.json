@@ -1,0 +1,37 @@
+{
+  "run_id": "inc_1795606172",
+  "timestamp": "2026-11-25T11:29:32.913097+00:00",
+  "summary": {
+    "total_documents": 2,
+    "total_chunks_in_store": 2,
+    "total_embedded": 0,
+    "total_added": 0,
+    "total_deleted": 0
+  },
+  "documents": [
+    {
+      "source": "policy_alpha.md",
+      "status": "UNCHANGED",
+      "doc_version": "2026-01",
+      "chunks_existing": 1,
+      "chunks_embedded": 0,
+      "chunks_stored": 0,
+      "chunks_deleted": 0,
+      "content_hash": "d8c3983f935c8706acdde8d1f47b23671a39308ccf182397f86bd0ab367ccae9",
+      "superseded": false,
+      "archived_to": null
+    },
+    {
+      "source": "policy_beta.md",
+      "status": "UNCHANGED",
+      "doc_version": "2026-01",
+      "chunks_existing": 1,
+      "chunks_embedded": 0,
+      "chunks_stored": 0,
+      "chunks_deleted": 0,
+      "content_hash": "17987f202e6775c814b0cee998b585b61c055435934d5115487e9a0c7cf20c23",
+      "superseded": false,
+      "archived_to": null
+    }
+  ]
+}

@@ -1,0 +1,4 @@
+{
+  "completeness": "Missing required metadata fields: ['title', 'doc_version'].",
+  "uniqueness": "Near-duplicate / plagiarized content of 'annual-report-2023-24.pdf' (containment similarity: 80.8% >= threshold 80.0%)."
+}

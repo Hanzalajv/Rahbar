@@ -1,15 +1,16 @@
-"""Hosted LLM provider with JSON mode, validation retry, and safe fallback."""
+"""Hosted LLM provider with JSON mode, rate-limit retry, validation retry, and safe fallback."""
 
 from __future__ import annotations
 
 import logging
+import time
 
 import httpx
 from pydantic import ValidationError
 
 from ...config import Settings
 from ...schemas import Answer, Passage
-from .ollama import SYSTEM_INSTRUCTION, build_prompt
+from .ollama import SYSTEM_INSTRUCTION, _clean_json_text, build_prompt
 
 log = logging.getLogger("rahbar.providers.hosted")
 
@@ -36,14 +37,30 @@ class HostedProvider:
             "response_format": {"type": "json_object"},
             "temperature": self.settings.temperature,
         }
-        with httpx.Client(timeout=httpx.Timeout(45.0, connect=5.0)) as client:
-            resp = client.post(url, headers=headers, json=payload)
-            resp.raise_for_status()
-            data = resp.json()
-            return data["choices"][0]["message"]["content"]
+
+        max_attempts = 4
+        for attempt in range(1, max_attempts + 1):
+            with httpx.Client(timeout=httpx.Timeout(45.0, connect=5.0)) as client:
+                try:
+                    resp = client.post(url, headers=headers, json=payload)
+                    if resp.status_code == 429:
+                        backoff = 3.0 * attempt
+                        log.warning("hosted provider hit 429 rate limit; sleeping %.1fs (attempt %d/%d)", backoff, attempt, max_attempts)
+                        time.sleep(backoff)
+                        continue
+                    resp.raise_for_status()
+                    data = resp.json()
+                    return data["choices"][0]["message"]["content"]
+                except httpx.HTTPStatusError as exc:
+                    if exc.response.status_code == 429 and attempt < max_attempts:
+                        time.sleep(3.0 * attempt)
+                        continue
+                    raise
+
+        raise RuntimeError("hosted LLM provider exceeded rate limit retry attempts")
 
     def generate(self, question: str, passages: list[Passage]) -> Answer:
-        """Generate answer via hosted endpoint with 1 validation retry and fallback."""
+        """Generate answer via hosted endpoint with validation retry and safe fallback."""
         if not passages:
             return Answer(
                 reasoning="No passages available to answer question.",
@@ -53,20 +70,22 @@ class HostedProvider:
                 confidence="low",
             )
 
-        prompt = build_prompt(question, passages)
+        prompt = build_prompt(question, passages, max_passages=self.settings.top_k)
 
         # Attempt 1
         try:
             raw = self._call_api(prompt)
-            return Answer.model_validate_json(raw)
+            clean = _clean_json_text(raw)
+            return Answer.model_validate_json(clean)
         except (ValidationError, Exception) as err1:
             log.warning("hosted provider first attempt failed validation: %s; retrying once", err1)
 
         # Retry once on validation failure
         try:
-            retry_prompt = prompt + "\n\nCRITICAL: Previous response was not valid JSON. Return strictly valid JSON."
+            retry_prompt = prompt + "\n\nCRITICAL: Previous response was not valid JSON. Return strictly valid JSON conforming to Answer schema."
             raw_retry = self._call_api(retry_prompt)
-            return Answer.model_validate_json(raw_retry)
+            clean_retry = _clean_json_text(raw_retry)
+            return Answer.model_validate_json(clean_retry)
         except (ValidationError, Exception) as err2:
             log.error("hosted provider retry failed: %s; using safe fallback", err2)
 

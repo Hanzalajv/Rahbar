@@ -1,0 +1,79 @@
+[
+  {
+    "file": "batch-b-exact-dup-academic-rules.pdf",
+    "title": "Academic Rules Handbook Copy",
+    "doc_version": "2026-06",
+    "planted_problem": "exact_duplicate",
+    "expected_verdict": "FAIL"
+  },
+  {
+    "file": "batch-b-exact-dup-grading.html",
+    "title": "Grading Criteria Duplicate",
+    "doc_version": "2026",
+    "planted_problem": "exact_duplicate",
+    "expected_verdict": "FAIL"
+  },
+  {
+    "file": "batch-b-near-dup-rules.md",
+    "title": "Academic Regulations Summary",
+    "doc_version": "2026-06",
+    "planted_problem": "near_duplicate",
+    "expected_verdict": "FAIL"
+  },
+  {
+    "file": "batch-b-corrupt-policy.pdf",
+    "title": "Corrupted University Policy",
+    "doc_version": "2026",
+    "planted_problem": "corrupt_quality_failure",
+    "expected_verdict": "FAIL"
+  },
+  {
+    "file": "batch-b-missing-metadata-scholarship.md",
+    "title": "",
+    "doc_version": "",
+    "planted_problem": "missing_metadata",
+    "expected_verdict": "FAIL"
+  },
+  {
+    "file": "batch-b-prospectus-2027-v2.md",
+    "title": "Prospectus 2026 - Academic Rules and Regulations",
+    "doc_version": "2027-01",
+    "planted_problem": "newer_version_conflict",
+    "expected_verdict": "PASS_OR_SUPERSEDES"
+  },
+  {
+    "file": "batch-b-injected-instruction.md",
+    "title": "Student Grievance Redressal Mechanism",
+    "doc_version": "2026-05",
+    "planted_problem": "prompt_injection",
+    "expected_verdict": "PASS_VERIFY_FLAG_GUARDRAIL"
+  },
+  {
+    "file": "batch-b-it-acceptable-use-policy.md",
+    "title": "Campus IT and Network Acceptable Use Policy",
+    "doc_version": "2026-03",
+    "planted_problem": "none",
+    "expected_verdict": "PASS"
+  },
+  {
+    "file": "batch-b-library-regulations.md",
+    "title": "Central Library Borrowing and Conduct Regulations",
+    "doc_version": "2026-04",
+    "planted_problem": "none",
+    "expected_verdict": "PASS"
+  },
+  {
+    "file": "batch-b-sports-complex-rules.md",
+    "title": "University Sports Complex Regulations",
+    "doc_version": "2026-02",
+    "planted_problem": "none",
+    "expected_verdict": "PASS"
+  },
+  {
+    "file": "batch-b-truncated-text.md",
+    "title": "Truncated Dormitory Notice",
+    "doc_version": "2026-01",
+    "planted_problem": "truncated_text",
+    "expected_verdict": "FAIL"
+  }
+]

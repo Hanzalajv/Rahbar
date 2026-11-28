@@ -36,6 +36,7 @@ ABSTENTIONS = Counter("rahbar_abstentions_total", "Questions declined with answe
 FALLBACKS = Counter("rahbar_fallbacks_total", "Safe fallback responses served on validation errors")
 TOKENS_IN = Counter("rahbar_tokens_in_total", "Estimated prompt tokens sent to generation")
 TOKENS_OUT = Counter("rahbar_tokens_out_total", "Estimated response tokens generated")
+INJECTION_ATTEMPTS = Counter("rahbar_injections_flagged_total", "Adversarial prompt injection attempts flagged by guardrails", ["rail"])
 
 
 @router.get("/metrics")

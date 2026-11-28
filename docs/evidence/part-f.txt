@@ -1,0 +1,83 @@
+
+PS E:\scd2> kubectl apply -f k8s/base/pvc.yaml
+>> kubectl apply -f k8s/base/gate-configmap.yaml
+persistentvolumeclaim/rahbar-datalake-pvc unchanged
+persistentvolumeclaim/rahbar-results-pvc unchanged
+configmap/rahbar-gate-config unchanged
+PS E:\scd2> kubectl get all,pvc,configmap,cronjob,job -n rahbar
+NAME                         READY   STATUS    RESTARTS   AGE
+pod/api-f8fd9d9cc-dntqn      1/1     Running   0          24m
+pod/api-f8fd9d9cc-f9srd      1/1     Running   0          2d2h
+pod/api-f8fd9d9cc-k44ms      1/1     Running   0          2d2h
+pod/chroma-0                 1/1     Running   0          24m
+pod/redis-6f48f45c8d-ssh99   1/1     Running   0          2d2h
+pod/ui-7f8fd46cb5-ttm6q      1/1     Running   0          24m
+
+NAME             TYPE        CLUSTER-IP     EXTERNAL-IP   PORT(S)    AGE
+service/api      ClusterIP   10.43.44.29    <none>        8000/TCP   20d
+service/chroma   ClusterIP   10.43.68.231   <none>        8000/TCP   20d
+service/redis    ClusterIP   10.43.103.87   <none>        6379/TCP   20d
+service/ui       ClusterIP   10.43.93.9     <none>        8080/TCP   20d
+
+NAME                    READY   UP-TO-DATE   AVAILABLE   AGE
+deployment.apps/api     3/3     3            3           20d
+deployment.apps/redis   1/1     1            1           20d
+deployment.apps/ui      1/1     1            1           20d
+
+NAME                               DESIRED   CURRENT   READY   AGE
+replicaset.apps/api-57f4f54fd4     0         0         0       2d21h
+replicaset.apps/api-65849b6686     0         0         0       2d21h
+replicaset.apps/api-6bf5ccbd9b     0         0         0       19d
+replicaset.apps/api-6c7c9d97c4     0         0         0       2d21h
+replicaset.apps/api-79df894464     0         0         0       19d
+replicaset.apps/api-7b9c59594c     0         0         0       2d21h
+replicaset.apps/api-7d4fc9d458     0         0         0       2d21h
+replicaset.apps/api-7f55f59d66     0         0         0       19d
+replicaset.apps/api-86584858cd     0         0         0       2d23h
+replicaset.apps/api-8d98f8474      0         0         0       18d
+replicaset.apps/api-f8fd9d9cc      3         3         3       2d21h
+replicaset.apps/redis-6f48f45c8d   1         1         1       20d
+replicaset.apps/ui-7f8fd46cb5      1         1         1       20d
+
+NAME                      READY   AGE
+statefulset.apps/chroma   1/1     20d
+
+NAME                                          REFERENCE        TARGETS       MINPODS   MAXPODS   REPLICAS   AGE
+        3          20d
+
+NAME                    SCHEDULE    TIMEZONE   SUSPEND   ACTIVE   LAST SCHEDULE   AGE    
+cronjob.batch/reindex   0 2 * * 0   <none>     False     0        6d7h            20d    
+NAME                         STATUS     COMPLETIONS   DURATION   AGE
+job.batch/manual-reindex-1   Complete   1/1           29m        19d
+
+NAME                                         STATUS    VOLUME
+         CAPACITY   ACCESS MODES   STORAGECLASS   VOLUMEATTRIBUTESCLASS   AGE
+persistentvolumeclaim/chroma-data-chroma-0   Bound     pvc-c5270ccc-a0a2-47d8-8f28-22c224fa5ff8   2Gi        RWO            local-path     <unset>                 20d
+persistentvolumeclaim/rahbar-datalake-pvc    Pending
+                                   local-path     <unset>                 2d20h
+persistentvolumeclaim/rahbar-results-pvc     Pending
+                                   local-path     <unset>                 2d20h
+persistentvolumeclaim/redis-pvc              Bound     pvc-d2cf9a7e-5329-424c-9fb6-93760c3c43d3   1Gi        RWO            local-path     <unset>                 20d
+
+NAME                           DATA   AGE
+configmap/kube-root-ca.crt     1      22d
+configmap/rahbar-config        20     20d
+configmap/rahbar-gate-config   1      2d20h
+PS E:\scd2> # 3. Validate/run your Ingestion & Evaluation Jobs (Screenshots F2 & F3: grab kubectl logs of each completed Job)
+>> kubectl apply --dry-run=client -f k8s/base/ingest-job.yaml
+>> kubectl apply --dry-run=client -f k8s/base/eval-job.yaml
+job.batch/rahbar-ingest-job created (dry run)
+job.batch/rahbar-eval-job created (dry run)
+PS E:\scd2> # 4. Demonstrate zero-downtime rollback & watch status (Screenshot F5)       
+>> kubectl rollout undo deployment api -n rahbar
+>> kubectl rollout status deployment api -n rahbar
+Warning: resource deployments/api was previously managed with 'kubectl apply'. Rolling back will not update the kubectl.kubernetes.io/last-applied-configuration annotation, which may cause unexpected behavior on future 'kubectl apply' operations. Consider using 'kubectl apply' with your previous configuration file instead.
+deployment.apps/api rolled back
+Waiting for deployment "api" rollout to finish: 1 out of 3 new replicas have been updated...
+Waiting for deployment "api" rollout to finish: 1 out of 3 new replicas have been updated...
+Waiting for deployment "api" rollout to finish: 1 out of 3 new replicas have been updated...
+Waiting for deployment "api" rollout to finish: 2 out of 3 new replicas have been updated...
+Waiting for deployment "api" rollout to finish: 2 out of 3 new replicas have been updated...
+Waiting for deployment "api" rollout to finish: 2 out of 3 new replicas have been updated...
+Waiting for deployment "api" rollout to finish: 1 old replicas are pending termination...Waiting for deployment "api" rollout to finish: 1 old replicas are pending termination...Waiting for deployment "api" rollout to finish: 1 old replicas are pending termination...deployment "api" successfully rolled out
+PS E:\scd2> 

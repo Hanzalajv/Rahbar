@@ -1,0 +1,64 @@
+PS E:\scd2> # 1. Run initial coverage check -> shows 61.90% coverage & flags gap (Screenshot E1)
+>> python eval/check_coverage.py
+>>
+>> # 2. Run gap closure -> adds 10 questions & shows surge to 90.48% (Screenshot E2)     
+>> python eval/close_gap.py
+================================================================================
+ RAGOps Query Coverage & Drift Analysis (INITIAL)
+ Golden Set: eval\golden.jsonl | Live Queries: eval\live_queries.jsonl | Threshold: 0.68 
+================================================================================
+Loaded 42 live queries and 28 golden test questions.
+Embedding golden test questions...
+Embedding live user queries...
+
+[SUMMARY] Coverage Share: 61.90% (26/42)
+Gap Flagged (<85%): True
+Discovered 10 uncovered topic clusters:
+  - academic_regulations: 2 queries
+  - campus_life         : 1 queries
+  - transportation      : 2 queries
+  - hostel              : 2 queries
+  - student_societies   : 2 queries
+  - campus_cafeteria    : 1 queries
+  - sports              : 2 queries
+  - campus_facilities   : 2 queries
+  - career_services     : 1 queries
+  - financial_aid       : 1 queries
+[OK] Saved reports to eval\results\coverage_report_initial.json and eval\results\coverage_report_initial.md
+================================================================================
+ RAGOps Coverage Gap Closure Procedure (Deliverable E4)
+================================================================================
+Loaded 28 existing golden questions from eval\golden.jsonl.
+Adding 10 newly authored questions to cover missing topic clusters...
+[OK] Written 38 total questions to eval\golden_expanded.jsonl.
+
+Re-running semantic coverage analysis on expanded suite...
+================================================================================
+ RAGOps Query Coverage & Drift Analysis (CLOSED)
+ Golden Set: eval\golden_expanded.jsonl | Live Queries: eval\live_queries.jsonl | Threshold: 0.68
+================================================================================
+Loaded 42 live queries and 38 golden test questions.
+Embedding golden test questions...
+Embedding live user queries...
+
+[SUMMARY] Coverage Share: 90.48% (38/42)
+Gap Flagged (<85%): False
+Discovered 3 uncovered topic clusters:
+  - academic_regulations: 2 queries
+  - hostel              : 1 queries
+  - sports              : 1 queries
+[OK] Saved reports to eval\results\coverage_report_closed.json and eval\results\coverage_report_closed.md
+
+================================================================================
+ COVERAGE GAP CLOSURE RESULTS
+================================================================================
+Original Golden Questions : 28
+Expanded Golden Questions : 38 (+10)
+New Semantic Coverage     : 90.48%
+Target Threshold          : 85.00%
+Coverage Gap Status       : CLOSED [SUCCESS]
+================================================================================
+
+>>> [SUCCESS] Coverage gap closed successfully! Suite now covers >=85% of live queries.  
+
+PS E:\scd2> 

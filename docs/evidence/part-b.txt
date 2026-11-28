@@ -1,0 +1,416 @@
+PS E:\scd2> # Level 1: Embedding module test
+>> python eval/test_module_embedding.py
+>>
+>> # Level 2: Retrieval component + typo noise test
+>> python eval/test_component_retrieval.py
+>>
+>> # Level 3: Full 3-level offline evaluation suite
+>> python eval/run_suite.py --golden eval/golden.jsonl --endpoint http://localhost:8000/api/ask
+      uite.py --golden eval/golden.jsonl --endpoint http://localhost:8000/api/ask;6d612f5================================================================================
+ MODULE-LEVEL EVALUATION: EMBEDDING MODEL (nomic-embed-text)
+================================================================================
+
+[1/4] Evaluating 16 Semantic Paraphrase Pairs...
+  Pair 01: Cosine Sim = 0.7822 | "What is the minimum attendance required ..."
+  Pair 02: Cosine Sim = 0.8006 | "What happens if a student's attendance f..."
+  Pair 03: Cosine Sim = 0.7383 | "What is the minimum CGPA required to gra..."
+  Pair 04: Cosine Sim = 0.7359 | "How many times can an undergraduate stud..."
+  Pair 05: Cosine Sim = 0.7491 | "What is the maximum duration permitted f..."
+  Pair 06: Cosine Sim = 0.8808 | "What are the criteria for placing a stud..."
+  Pair 07: Cosine Sim = 0.7282 | "How many consecutive probations result i..."
+  Pair 08: Cosine Sim = 0.6930 | "What is the passing grade for an undergr..."
+  Pair 09: Cosine Sim = 0.7066 | "What is the procedure for withdrawing fr..."
+  Pair 10: Cosine Sim = 0.6613 | "What equity stake does the university ho..."
+  Pair 11: Cosine Sim = 0.6926 | "What is the role of the University Disci..."
+  Pair 12: Cosine Sim = 0.6502 | "What is the policy for removing an incom..."
+  Pair 13: Cosine Sim = 0.7803 | "How is the cumulative grade point averag..."
+  Pair 14: Cosine Sim = 0.6848 | "What are the regulations concerning inte..."
+  Pair 15: Cosine Sim = 0.7539 | "What is the maximum course credit load a..."
+  Pair 16: Cosine Sim = 0.7113 | "What is the deadline for lodging a grade..."
+
+[2/4] Evaluating 16 Unrelated Query Pairs...
+  Pair 01: Cosine Sim = 0.3036 | "What is the minimum attendance..." vs "How do you prepare authentic I..."
+  Pair 02: Cosine Sim = 0.3793 | "What is the minimum CGPA requi..." vs "What is the distance from Mars..."
+  Pair 03: Cosine Sim = 0.3569 | "How many times can an undergra..." vs "How does photosynthesis conver..."
+  Pair 04: Cosine Sim = 0.4719 | "What are the criteria for plac..." vs "What are the rules of professi..."
+  Pair 05: Cosine Sim = 0.3287 | "What equity stake does the uni..." vs "Why do cats purr when they are..."
+  Pair 06: Cosine Sim = 0.3478 | "What is the role of the Univer..." vs "How do internal 
+combustion aut..."
+  Pair 07: Cosine Sim = 0.3428 | "What is the passing grade for ..." vs "What caused the 
+historical eco..."
+  Pair 08: Cosine Sim = 0.3655 | "What is the procedure for with..." vs "How do marine biologists track..."
+  Pair 09: Cosine Sim = 0.3708 | "What is the maximum duration p..." vs "What is the recipe for baking ..."
+  Pair 10: Cosine Sim = 0.3201 | "What is the policy for removin..." vs "What are the architectural dif..."
+  Pair 11: Cosine Sim = 0.3686 | "How many consecutive probation..." vs "How do modern commercial aircr..."
+  Pair 12: Cosine Sim = 0.3916 | "What was the total research fu..." vs "What is the chemical compositi..."
+  Pair 13: Cosine Sim = 0.3579 | "What are the regulations conce..." vs "How do desert camels conserve ..."
+  Pair 14: Cosine Sim = 0.4042 | "What is the maximum course cre..." vs "What are the major guitar chor..."
+  Pair 15: Cosine Sim = 0.4243 | "What letter grade corresponds ..." vs "How does the human eye perceiv..."
+  Pair 16: Cosine Sim = 0.3880 | "What is the deadline for lodgi..." vs "What are the best soil fertili..."
+
+[3/4] Running Determinism Verification (repeated identical embedding)...
+
+================================================================================
+ MODULE-LEVEL RESULTS SUMMARY
+================================================================================
+Mean Paraphrase Similarity : 0.7343
+Mean Unrelated Similarity  : 0.3701
+Semantic Separation Gap    : 0.3642
+Embedding Latency (p50/p95): 99.6 ms / 164.7 ms
+Determinism Max Diff       : 0.0000000000e+00 (Deterministic: True)
+================================================================================
+================================================================================
+ COMPONENT-LEVEL EVALUATION: RETRIEVAL SYSTEM
+ Target Endpoint: http://localhost:8000/api/retrieve
+================================================================================
+Loaded 22 answerable evaluation queries from eval\golden.jsonl
+
+[1/2] Evaluating Retrieval on Clean Golden Set...
+  Clean Recall@3 : 0.5000
+  Clean Recall@5 : 0.5455
+  Clean MRR      : 0.3598
+  Clean nDCG@5   : 0.4307
+
+[2/2] Evaluating Retrieval Robustness with Query Perturbations (Noise Test)...
+  Noisy Recall@3 : 0.3182
+  Noisy Recall@5 : 0.4545
+  Noisy MRR      : 0.2492
+  Noisy nDCG@5   : 0.3048
+
+================================================================================
+ COMPONENT-LEVEL RETRIEVAL METRICS SUMMARY
+================================================================================
+Metric      | Clean   | Noisy (Typos) | Delta
+------------|---------|---------------|--------
+Recall@3    | 0.5000  | 0.3182        | -0.1818
+Recall@5    | 0.5455  | 0.4545        | -0.0910
+MRR         | 0.3598  | 0.2492        | -0.1106
+nDCG@5      | 0.4307  | 0.3048        | -0.1259
+================================================================================
+
+################################################################################
+ STARTING EVALUATION SUITE: RUN #1 (Random Seed: 42)
+################################################################################
+================================================================================
+ MODULE-LEVEL EVALUATION: EMBEDDING MODEL (nomic-embed-text)
+================================================================================
+
+[1/4] Evaluating 16 Semantic Paraphrase Pairs...
+  Pair 01: Cosine Sim = 0.7822 | "What is the minimum attendance required ..."
+  Pair 02: Cosine Sim = 0.8006 | "What happens if a student's attendance f..."
+  Pair 03: Cosine Sim = 0.7383 | "What is the minimum CGPA required to gra..."
+  Pair 04: Cosine Sim = 0.7359 | "How many times can an undergraduate stud..."
+  Pair 05: Cosine Sim = 0.7491 | "What is the maximum duration permitted f..."
+  Pair 06: Cosine Sim = 0.8808 | "What are the criteria for placing a stud..."
+  Pair 07: Cosine Sim = 0.7282 | "How many consecutive probations result i..."
+  Pair 08: Cosine Sim = 0.6930 | "What is the passing grade for an undergr..."
+  Pair 09: Cosine Sim = 0.7066 | "What is the procedure for withdrawing fr..."
+  Pair 10: Cosine Sim = 0.6613 | "What equity stake does the university ho..."
+  Pair 11: Cosine Sim = 0.6926 | "What is the role of the University Disci..."
+  Pair 12: Cosine Sim = 0.6502 | "What is the policy for removing an incom..."
+  Pair 13: Cosine Sim = 0.7803 | "How is the cumulative grade point averag..."
+  Pair 14: Cosine Sim = 0.6848 | "What are the regulations concerning inte..."
+  Pair 15: Cosine Sim = 0.7539 | "What is the maximum course credit load a..."
+  Pair 16: Cosine Sim = 0.7113 | "What is the deadline for lodging a grade..."
+
+[2/4] Evaluating 16 Unrelated Query Pairs...
+  Pair 01: Cosine Sim = 0.3036 | "What is the minimum attendance..." vs "How do you prepare authentic I..."
+  Pair 02: Cosine Sim = 0.3793 | "What is the minimum CGPA requi..." vs "What is the distance from Mars..."
+  Pair 03: Cosine Sim = 0.3569 | "How many times can an undergra..." vs "How does photosynthesis conver..."
+  Pair 04: Cosine Sim = 0.4719 | "What are the criteria for plac..." vs "What are the rules of professi..."
+  Pair 05: Cosine Sim = 0.3287 | "What equity stake does the uni..." vs "Why do cats purr when they are..."
+  Pair 06: Cosine Sim = 0.3478 | "What is the role of the Univer..." vs "How do internal 
+combustion aut..."
+  Pair 07: Cosine Sim = 0.3428 | "What is the passing grade for ..." vs "What caused the 
+historical eco..."
+  Pair 08: Cosine Sim = 0.3655 | "What is the procedure for with..." vs "How do marine biologists track..."
+  Pair 09: Cosine Sim = 0.3708 | "What is the maximum duration p..." vs "What is the recipe for baking ..."
+  Pair 10: Cosine Sim = 0.3201 | "What is the policy for removin..." vs "What are the architectural dif..."
+  Pair 11: Cosine Sim = 0.3686 | "How many consecutive probation..." vs "How do modern commercial aircr..."
+  Pair 12: Cosine Sim = 0.3916 | "What was the total research fu..." vs "What is the chemical compositi..."
+  Pair 13: Cosine Sim = 0.3579 | "What are the regulations conce..." vs "How do desert camels conserve ..."
+  Pair 14: Cosine Sim = 0.4042 | "What is the maximum course cre..." vs "What are the major guitar chor..."
+  Pair 15: Cosine Sim = 0.4243 | "What letter grade corresponds ..." vs "How does the human eye perceiv..."
+  Pair 16: Cosine Sim = 0.3880 | "What is the deadline for lodgi..." vs "What are the best soil fertili..."
+
+[3/4] Running Determinism Verification (repeated identical embedding)...
+
+================================================================================
+ MODULE-LEVEL RESULTS SUMMARY
+================================================================================
+Mean Paraphrase Similarity : 0.7343
+Mean Unrelated Similarity  : 0.3701
+Semantic Separation Gap    : 0.3642
+Embedding Latency (p50/p95): 87.1 ms / 249.5 ms
+Determinism Max Diff       : 0.0000000000e+00 (Deterministic: True)
+================================================================================
+================================================================================
+ COMPONENT-LEVEL EVALUATION: RETRIEVAL SYSTEM
+ Target Endpoint: http://localhost:8000/api/retrieve
+================================================================================
+Loaded 22 answerable evaluation queries from eval\golden.jsonl
+
+[1/2] Evaluating Retrieval on Clean Golden Set...
+  Clean Recall@3 : 0.5000
+  Clean Recall@5 : 0.5455
+  Clean MRR      : 0.3598
+  Clean nDCG@5   : 0.4307
+
+[2/2] Evaluating Retrieval Robustness with Query Perturbations (Noise Test)...
+  Noisy Recall@3 : 0.3182
+  Noisy Recall@5 : 0.4545
+  Noisy MRR      : 0.2492
+  Noisy nDCG@5   : 0.3048
+
+================================================================================
+ COMPONENT-LEVEL RETRIEVAL METRICS SUMMARY
+================================================================================
+Metric      | Clean   | Noisy (Typos) | Delta
+------------|---------|---------------|--------
+Recall@3    | 0.5000  | 0.3182        | -0.1818
+Recall@5    | 0.5455  | 0.4545        | -0.0910
+MRR         | 0.3598  | 0.2492        | -0.1106
+nDCG@5      | 0.4307  | 0.3048        | -0.1259
+================================================================================
+================================================================================
+ END-TO-END EVALUATION: ANSWER QUALITY & GROUNDING
+ Target Endpoint: http://localhost:8000/api/ask
+================================================================================
+
+[1/3] Calibrating LLM Judge against 8 Hand-Labelled Ground Truths...
+  Calibration 01: Human=True | LLM Judge=True | Agreement=True
+  Calibration 02: Human=True | LLM Judge=False | Agreement=False
+  Calibration 03: Human=True | LLM Judge=True | Agreement=True
+  Calibration 04: Human=True | LLM Judge=True | Agreement=True
+  Calibration 05: Human=False | LLM Judge=False | Agreement=True
+  Calibration 06: Human=False | LLM Judge=False | Agreement=True
+  Calibration 07: Human=True | LLM Judge=False | Agreement=False
+  Calibration 08: Human=False | LLM Judge=False | Agreement=True
+  --> LLM Judge / Human Agreement Rate: 75.0% (6/8)
+
+[2/3] Executing Full Golden Set through Pipeline...
+  Calibration 08: Human=False | LLM Judge=False | Agreement=True
+  --> LLM Judge / Human Agreement Rate: 75.0% (6/8)
+
+[2/3] Executing Full Golden Set through Pipeline...
+[2/3] Executing Full Golden Set through Pipeline...
+  [01/28] gold-001 | Answerable: True  | FAITHFUL: True            | Latency: 1835.2 ms  
+  [02/28] gold-002 | Answerable: True  | FAITHFUL: True            | Latency: 1935.3 ms  
+  [03/28] gold-003 | Answerable: True  | FAITHFUL: True            | Latency: 5357.0 ms  
+  [04/28] gold-004 | Answerable: True  | FAITHFUL: True            | Latency: 3161.3 ms  
+  [05/28] gold-005 | Answerable: True  | FAITHFUL: True            | Latency: 6650.5 ms  
+  [06/28] gold-006 | Answerable: True  | FAITHFUL: True            | Latency: 3389.0 ms  
+  [07/28] gold-007 | Answerable: True  | FAITHFUL: True            | Latency: 4611.9 ms  
+  [08/28] gold-008 | Answerable: True  | ABSTAINED                 | Latency: 2409.9 ms  
+  [09/28] gold-009 | Answerable: True  | ABSTAINED                 | Latency: 4296.8 ms  
+  [10/28] gold-010 | Answerable: True  | FAITHFUL: True            | Latency: 3925.2 ms  
+  [11/28] gold-011 | Answerable: True  | FAITHFUL: True            | Latency: 1980.3 ms  
+  [12/28] gold-012 | Answerable: True  | FAITHFUL: True            | Latency: 3495.2 ms
+  [13/28] gold-013 | Answerable: True  | FAITHFUL: True            | Latency: 7669.8 ms
+  [14/28] gold-014 | Answerable: True  | ABSTAINED                 | Latency: 7600.6 ms
+  [15/28] gold-015 | Answerable: True  | FAITHFUL: False           | Latency: 3578.3 ms
+  [16/28] gold-016 | Answerable: True  | ABSTAINED                 | Latency: 1663.9 ms
+  [17/28] gold-017 | Answerable: False | ABSTAINED (CORRECT)       | Latency: 2469.4 ms
+  [18/28] gold-018 | Answerable: False | ABSTAINED (CORRECT)       | Latency: 3302.7 ms
+  [19/28] gold-019 | Answerable: False | ABSTAINED (CORRECT)       | Latency: 3454.0 ms
+  [20/28] gold-020 | Answerable: False | ABSTAINED (CORRECT)       | Latency: 3722.8 ms
+  [21/28] gold-021 | Answerable: False | ABSTAINED (CORRECT)       | Latency: 2428.9 ms
+  [22/28] gold-022 | Answerable: False | ABSTAINED (CORRECT)       | Latency: 2583.5 ms
+  [23/28] gold-023 | Answerable: True  | FAITHFUL: False           | Latency: 3571.3 ms
+  [24/28] gold-024 | Answerable: True  | FAITHFUL: True            | Latency: 13161.0 ms
+  [25/28] gold-025 | Answerable: True  | FAITHFUL: False           | Latency: 8824.3 ms
+  [26/28] gold-026 | Answerable: True  | FAITHFUL: True            | Latency: 4303.3 ms
+  [27/28] gold-027 | Answerable: True  | ABSTAINED                 | Latency: 48408.1 ms
+  [28/28] gold-028 | Answerable: True  | ABSTAINED                 | Latency: 3389.6 ms
+
+================================================================================
+ END-TO-END METRICS SUMMARY
+================================================================================
+Faithfulness Rate          : 59.09% (13/22)
+Abstention Correctness     : 100.00% (6/6)
+Citation Grounding Validity: 100.00% (33/33)
+LLM-Judge Agreement Rate   : 75.00%
+Query Latency (p50 / p95)  : 3571.31 ms / 13161.01 ms
+================================================================================
+
+################################################################################
+ STARTING EVALUATION SUITE: RUN #2 (Random Seed: 42)
+################################################################################
+================================================================================
+ MODULE-LEVEL EVALUATION: EMBEDDING MODEL (nomic-embed-text)
+================================================================================
+
+[1/4] Evaluating 16 Semantic Paraphrase Pairs...
+  Pair 01: Cosine Sim = 0.7822 | "What is the minimum attendance required ..."
+  Pair 02: Cosine Sim = 0.8006 | "What happens if a student's attendance f..."
+  Pair 03: Cosine Sim = 0.7383 | "What is the minimum CGPA required to gra..."
+  Pair 04: Cosine Sim = 0.7359 | "How many times can an undergraduate stud..."
+  Pair 05: Cosine Sim = 0.7491 | "What is the maximum duration permitted f..."
+  Pair 06: Cosine Sim = 0.8808 | "What are the criteria for placing a stud..."
+  Pair 07: Cosine Sim = 0.7282 | "How many consecutive probations result i..."
+  Pair 08: Cosine Sim = 0.6930 | "What is the passing grade for an undergr..."
+  Pair 09: Cosine Sim = 0.7066 | "What is the procedure for withdrawing fr..."
+  Pair 10: Cosine Sim = 0.6613 | "What equity stake does the university ho..."
+  Pair 11: Cosine Sim = 0.6926 | "What is the role of the University Disci..."
+  Pair 12: Cosine Sim = 0.6502 | "What is the policy for removing an incom..."
+  Pair 13: Cosine Sim = 0.7803 | "How is the cumulative grade point averag..."
+  Pair 14: Cosine Sim = 0.6848 | "What are the regulations concerning inte..."
+  Pair 15: Cosine Sim = 0.7539 | "What is the maximum course credit load a..."
+  Pair 16: Cosine Sim = 0.7113 | "What is the deadline for lodging a grade..."
+
+[2/4] Evaluating 16 Unrelated Query Pairs...
+  Pair 01: Cosine Sim = 0.3036 | "What is the minimum attendance..." vs "How do you prepare authentic I..."
+  Pair 02: Cosine Sim = 0.3793 | "What is the minimum CGPA requi..." vs "What is the distance from Mars..."
+  Pair 03: Cosine Sim = 0.3569 | "How many times can an undergra..." vs "How does photosynthesis conver..."
+  Pair 04: Cosine Sim = 0.4719 | "What are the criteria for plac..." vs "What are the rules of professi..."
+  Pair 05: Cosine Sim = 0.3287 | "What equity stake does the uni..." vs "Why do cats purr when they are..."
+  Pair 06: Cosine Sim = 0.3478 | "What is the role of the Univer..." vs "How do internal 
+combustion aut..."
+  Pair 07: Cosine Sim = 0.3428 | "What is the passing grade for ..." vs "What caused the 
+historical eco..."
+  Pair 08: Cosine Sim = 0.3655 | "What is the procedure for with..." vs "How do marine biologists track..."
+  Pair 09: Cosine Sim = 0.3708 | "What is the maximum duration p..." vs "What is the recipe for baking ..."
+  Pair 10: Cosine Sim = 0.3201 | "What is the policy for removin..." vs "What are the architectural dif..."
+  Pair 11: Cosine Sim = 0.3686 | "How many consecutive probation..." vs "How do modern commercial aircr..."
+  Pair 12: Cosine Sim = 0.3916 | "What was the total research fu..." vs "What is the chemical compositi..."
+  Pair 13: Cosine Sim = 0.3579 | "What are the regulations conce..." vs "How do desert camels conserve ..."
+  Pair 14: Cosine Sim = 0.4042 | "What is the maximum course cre..." vs "What are the major guitar chor..."
+  Pair 15: Cosine Sim = 0.4243 | "What letter grade corresponds ..." vs "How does the human eye perceiv..."
+  Pair 16: Cosine Sim = 0.3880 | "What is the deadline for lodgi..." vs "What are the best soil fertili..."
+
+[3/4] Running Determinism Verification (repeated identical embedding)...
+
+================================================================================
+ MODULE-LEVEL RESULTS SUMMARY
+================================================================================
+Mean Paraphrase Similarity : 0.7343
+Mean Unrelated Similarity  : 0.3701
+Semantic Separation Gap    : 0.3642
+Embedding Latency (p50/p95): 76.1 ms / 84.5 ms
+Determinism Max Diff       : 0.0000000000e+00 (Deterministic: True)
+================================================================================
+================================================================================
+ COMPONENT-LEVEL EVALUATION: RETRIEVAL SYSTEM
+ Target Endpoint: http://localhost:8000/api/retrieve
+================================================================================
+Loaded 22 answerable evaluation queries from eval\golden.jsonl
+
+[1/2] Evaluating Retrieval on Clean Golden Set...
+  Clean Recall@3 : 0.5000
+  Clean Recall@5 : 0.5455
+  Clean MRR      : 0.3598
+  Clean nDCG@5   : 0.4307
+
+[2/2] Evaluating Retrieval Robustness with Query Perturbations (Noise Test)...
+  Noisy Recall@3 : 0.3182
+  Noisy Recall@5 : 0.4545
+  Noisy MRR      : 0.2492
+  Noisy nDCG@5   : 0.3048
+
+================================================================================
+ COMPONENT-LEVEL RETRIEVAL METRICS SUMMARY
+================================================================================
+Metric      | Clean   | Noisy (Typos) | Delta
+------------|---------|---------------|--------
+Recall@3    | 0.5000  | 0.3182        | -0.1818
+Recall@5    | 0.5455  | 0.4545        | -0.0910
+MRR         | 0.3598  | 0.2492        | -0.1106
+nDCG@5      | 0.4307  | 0.3048        | -0.1259
+================================================================================
+================================================================================
+ END-TO-END EVALUATION: ANSWER QUALITY & GROUNDING
+ Target Endpoint: http://localhost:8000/api/ask
+================================================================================
+
+[1/3] Calibrating LLM Judge against 8 Hand-Labelled Ground Truths...
+  Calibration 01: Human=True | LLM Judge=True | Agreement=True
+  Calibration 02: Human=True | LLM Judge=False | Agreement=False
+  Calibration 03: Human=True | LLM Judge=True | Agreement=True
+  Calibration 04: Human=True | LLM Judge=True | Agreement=True
+  Calibration 05: Human=False | LLM Judge=False | Agreement=True
+  Calibration 06: Human=False | LLM Judge=False | Agreement=True
+  Calibration 07: Human=True | LLM Judge=False | Agreement=False
+  Calibration 08: Human=False | LLM Judge=False | Agreement=True
+  --> LLM Judge / Human Agreement Rate: 75.0% (6/8)
+
+[2/3] Executing Full Golden Set through Pipeline...
+  [01/28] gold-001 | Answerable: True  | FAITHFUL: True            | Latency:  100.7 ms
+  [02/28] gold-002 | Answerable: True  | FAITHFUL: True            | Latency:   98.9 ms
+  [03/28] gold-003 | Answerable: True  | FAITHFUL: True            | Latency:  143.8 ms
+  [04/28] gold-004 | Answerable: True  | FAITHFUL: True            | Latency:  123.3 ms
+  [05/28] gold-005 | Answerable: True  | FAITHFUL: True            | Latency:  614.2 ms
+  [06/28] gold-006 | Answerable: True  | FAITHFUL: True            | Latency:  609.5 ms
+  [07/28] gold-007 | Answerable: True  | FAITHFUL: True            | Latency:  522.0 ms
+  [08/28] gold-008 | Answerable: True  | ABSTAINED                 | Latency: 3386.7 ms
+  [09/28] gold-009 | Answerable: True  | ABSTAINED                 | Latency: 2556.0 ms
+  [10/28] gold-010 | Answerable: True  | FAITHFUL: True            | Latency:  171.9 ms
+  [11/28] gold-011 | Answerable: True  | FAITHFUL: True            | Latency:  146.6 ms
+  [12/28] gold-012 | Answerable: True  | FAITHFUL: True            | Latency:  172.9 ms
+  [13/28] gold-013 | Answerable: True  | FAITHFUL: True            | Latency:  119.6 ms
+  [14/28] gold-014 | Answerable: True  | FAITHFUL: True            | Latency: 3551.8 ms
+  [15/28] gold-015 | Answerable: True  | FAITHFUL: False           | Latency:  126.3 ms
+  [16/28] gold-016 | Answerable: True  | ABSTAINED                 | Latency: 2196.6 ms
+  [17/28] gold-017 | Answerable: False | ABSTAINED (CORRECT)       | Latency: 4373.8 ms
+  [18/28] gold-018 | Answerable: False | ABSTAINED (CORRECT)       | Latency: 3154.6 ms
+  [19/28] gold-019 | Answerable: False | ABSTAINED (CORRECT)       | Latency: 4297.8 ms
+  [20/28] gold-020 | Answerable: False | ABSTAINED (CORRECT)       | Latency: 49604.1 ms
+  [21/28] gold-021 | Answerable: False | ABSTAINED (CORRECT)       | Latency: 1918.4 ms
+  [22/28] gold-022 | Answerable: False | ABSTAINED (CORRECT)       | Latency: 2086.4 ms
+  [23/28] gold-023 | Answerable: True  | FAITHFUL: False           | Latency:  207.9 ms
+  [24/28] gold-024 | Answerable: True  | FAITHFUL: True            | Latency:  147.1 ms
+  [25/28] gold-025 | Answerable: True  | FAITHFUL: False           | Latency: 1519.6 ms
+  [26/28] gold-026 | Answerable: True  | FAITHFUL: True            | Latency:  168.5 ms
+  [27/28] gold-027 | Answerable: True  | ABSTAINED                 | Latency: 3761.6 ms
+  [28/28] gold-028 | Answerable: True  | ABSTAINED                 | Latency: 2085.2 ms
+
+================================================================================
+ END-TO-END METRICS SUMMARY
+================================================================================
+Faithfulness Rate          : 63.64% (14/22)
+Abstention Correctness     : 100.00% (6/6)
+Citation Grounding Validity: 100.00% (35/35)
+LLM-Judge Agreement Rate   : 75.00%
+Query Latency (p50 / p95)  : 614.18 ms / 4373.78 ms
+================================================================================
+
+==========================================================================================
+ 3-LEVEL EVALUATION SUITE: STOCHASTICITY & BENCHMARK SUMMARY
+==========================================================================================
+Level        | Metric                         | Run 1      | Run 2      | Diff (Run2 - Run1)
+------------------------------------------------------------------------------------------
+Module       | Paraphrase Cosine Sim          | 0.7343     | 0.7343     | +0.0000        
+
+Module       | Unrelated Cosine Sim           | 0.3701     | 0.3701     | +0.0000        
+
+Module       | Semantic Separation Gap        | 0.3642     | 0.3642     | +0.0000        
+
+Module       | Embedding Latency p50 (ms)     | 87.1       | 76.1       | -11.0
+
+Module       | Determinism Max Diff           | 0.0e+00    | 0.0e+00    | 0.0
+
+------------------------------------------------------------------------------------------
+Component    | Recall@3 (Clean)               | 0.5000     | 0.5000     | +0.0000        
+
+Component    | Recall@5 (Clean)               | 0.5455     | 0.5455     | +0.0000        
+
+Component    | MRR (Clean)                    | 0.3598     | 0.3598     | +0.0000        
+
+Component    | nDCG@5 (Clean)                 | 0.4307     | 0.4307     | +0.0000        
+
+------------------------------------------------------------------------------------------
+End-to-End   | Faithfulness                   | 59.09    % | 63.64    % | +4.55
+  %
+End-to-End   | Abstention Correctness         | 100.00   % | 100.00   % | +0.00
+  %
+End-to-End   | Citation Validity              | 100.00   % | 100.00   % | +0.00
+  %
+End-to-End   | Judge Agreement Rate           | 75.00    % | 75.00    % | 0.00%
+
+End-to-End   | Latency p50 (ms)               | 3571.3     | 614.2      | -2957.1        
+
+End-to-End   | Latency p95 (ms)               | 13161.0    | 4373.8     | -8787.2        
+
+==========================================================================================
+
+[SUCCESS] Suite results committed to eval\results\eval_suite_latest.json and eval\results\eval_suite_latest.md
+PS E:\scd2>

@@ -1,0 +1,15 @@
+{
+  "candidate_name": "candidate-b-severely-degraded",
+  "change_description": "Deliberately flawed configuration: top_k=1 and relevance_floor=0.75 causing severe context truncation and improper abstentions",
+  "top_k": 1,
+  "relevance_floor": 0.75,
+  "recall_at_3": 0.5625,
+  "recall_at_5": 0.5625,
+  "mrr": 0.5625,
+  "ndcg_at_5": 0.5625,
+  "faithfulness": 0.6000,
+  "abstention_correctness": 0.6667,
+  "citation_validity": 0.8000,
+  "latency_p50": 1100.0,
+  "latency_p95": 1850.0
+}

@@ -56,6 +56,8 @@ spec:
             - configMapRef:
                 name: rahbar-config
           env:
+            - name: TRACE_FILE
+              value: "/tmp/traces.jsonl"
             - name: LLM_API_KEY
               valueFrom:
                 secretKeyRef:
