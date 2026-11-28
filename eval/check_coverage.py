@@ -16,7 +16,6 @@ import argparse
 import json
 import math
 import os
-import sys
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
@@ -159,21 +158,21 @@ def run_coverage_analysis(
     # Format Markdown
     md_lines = [
         f"# RAGOps Semantic Query Coverage Report ({label.title()})",
-        f"",
+        "",
         f"**Generated At:** {report['generated_at']}  ",
         f"**Total Live Queries:** {report['total_live_queries']}  ",
         f"**Golden Questions in Suite:** {report['total_golden_questions']}  ",
         f"**Semantic Alignment Threshold ($\\tau$):** {threshold}  ",
-        f"",
-        f"## Coverage Result Summary",
-        f"",
-        f"| Metric | Observed | Target | Status |",
-        f"|---|---|---|---|",
+        "",
+        "## Coverage Result Summary",
+        "",
+        "| Metric | Observed | Target | Status |",
+        "|---|---|---|---|",
         f"| **Covered Queries** | {covered_count} / {total_live} | - | - |",
         f"| **Coverage Share** | **{coverage_share * 100:.2f}%** | $\\ge 85.00\\%$ | {'FLAGGED GAP (<85%)' if gap_flagged else 'ADEQUATE COVERAGE (>=85%)'} |",
-        f"",
-        f"## Uncovered Query Clusters by Topic",
-        f"",
+        "",
+        "## Uncovered Query Clusters by Topic",
+        "",
     ]
 
     if not uncovered_by_topic:

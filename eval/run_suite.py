@@ -18,7 +18,6 @@ import json
 import os
 import random
 import sys
-import time
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
@@ -104,7 +103,7 @@ def generate_markdown_report(
 ) -> None:
     m1, m2 = run1["module_level"], run2["module_level"]
     c1, c2 = run1["component_level"]["clean"], run2["component_level"]["clean"]
-    n1, n2 = run1["component_level"]["noisy"], run2["component_level"]["noisy"]
+    n1, _ = run1["component_level"]["noisy"], run2["component_level"]["noisy"]
     e1, e2 = run1["e2e_level"], run2["e2e_level"]
 
     md = rf"""# RAGOps Three-Level Evaluation Report

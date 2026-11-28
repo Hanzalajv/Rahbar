@@ -12,7 +12,6 @@ from __future__ import annotations
 
 import hashlib
 import json
-import os
 import shutil
 import time
 from dataclasses import asdict, dataclass, field
@@ -22,10 +21,10 @@ from typing import Any
 
 from .chunk import chunk
 from .clean import clean
-from .config import IndexerSettings, get_settings
+from .config import IndexerSettings
 from .embed import embed
 from .extract import extract
-from .models import Chunk, Document
+from .models import Document
 from .store import get_client
 
 

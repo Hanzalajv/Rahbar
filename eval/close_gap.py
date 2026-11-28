@@ -19,7 +19,6 @@ Usage:
 
 import argparse
 import json
-import shutil
 import sys
 from pathlib import Path
 
@@ -189,7 +188,7 @@ def close_coverage_gap(
     print(f"Original Golden Questions : {len(existing_records)}")
     print(f"Expanded Golden Questions : {len(all_records)} (+{len(NEW_GOLDEN_QUESTIONS)})")
     print(f"New Semantic Coverage     : {cov_share * 100:.2f}%")
-    print(f"Target Threshold          : 85.00%")
+    print("Target Threshold          : 85.00%")
     print(f"Coverage Gap Status       : {'CLOSED [SUCCESS]' if cov_share >= 0.85 else 'STILL FLAGGED [FAIL]'}")
     print("=" * 80)
 

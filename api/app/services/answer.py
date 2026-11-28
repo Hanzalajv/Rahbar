@@ -272,7 +272,7 @@ def answer_question(
                 text=p.text,
                 score=p.score,
             )
-            for p in safe_passages
+            for p in passages
         ],
         provider=provider.name,
     )

@@ -11,9 +11,7 @@ Measures:
 
 import math
 import os
-import sys
 import time
-from pathlib import Path
 from typing import Any
 
 import httpx
@@ -131,7 +129,7 @@ def run_embedding_module_tests() -> dict[str, Any]:
     p95_lat = sorted_lat[int(len(sorted_lat) * 0.95)]
 
     # 4. Determinism Test
-    print(f"\n[3/4] Running Determinism Verification (repeated identical embedding)...")
+    print("\n[3/4] Running Determinism Verification (repeated identical embedding)...")
     test_str = "Undergraduate students must maintain at least 80% attendance in lectures and laboratory sessions."
     emb_a = embed_text(test_str, client)
     emb_b = embed_text(test_str, client)

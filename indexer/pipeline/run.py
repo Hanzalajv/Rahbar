@@ -17,7 +17,6 @@ import time
 from pathlib import Path
 
 from .config import IndexerSettings, get_settings
-from .models import Chunk
 
 
 def log(msg: str, **fields: object) -> None:
