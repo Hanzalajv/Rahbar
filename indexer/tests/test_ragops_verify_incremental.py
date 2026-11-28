@@ -155,9 +155,67 @@ def test_verify_corpus(tmp_path: Path) -> None:
     assert (quarantine_dir / "empty_doc.md").exists()
 
 
-def test_ledger_and_archival(tmp_path: Path, monkeypatch) -> None:
-    chroma_dir = tmp_path / "chroma_db"
-    monkeypatch.setenv("CHROMA_PERSIST_DIR", str(chroma_dir))
+class MockCollection:
+    def __init__(self, name: str, metadata: dict) -> None:
+        self.name = name
+        self.metadata = metadata
+        self.data: dict[str, dict] = {}
+
+    def add(self, ids: list[str], documents: list[str], metadatas: list[dict], embeddings: list[list[float]]) -> None:
+        for i, d, m, e in zip(ids, documents, metadatas, embeddings):
+            self.data[i] = {"id": i, "document": d, "metadata": m, "embedding": e}
+
+    def delete(self, ids: list[str] | None = None, where: dict | None = None) -> None:
+        if ids:
+            for i in ids:
+                self.data.pop(i, None)
+        if where:
+            keys_to_del = [
+                k for k, v in self.data.items()
+                if all(v["metadata"].get(wk) == wv for wk, wv in where.items())
+            ]
+            for k in keys_to_del:
+                self.data.pop(k, None)
+
+    def count(self) -> int:
+        return len(self.data)
+
+    def get(self, where: dict | None = None, include: list[str] | None = None) -> dict:
+        matched_ids = []
+        matched_metas = []
+        for k, v in self.data.items():
+            if where:
+                if all(v["metadata"].get(wk) == wv for wk, wv in where.items()):
+                    matched_ids.append(k)
+                    matched_metas.append(v["metadata"])
+            else:
+                matched_ids.append(k)
+                matched_metas.append(v["metadata"])
+        return {"ids": matched_ids, "metadatas": matched_metas}
+
+    def update(self, ids: list[str], metadatas: list[dict]) -> None:
+        for i, m in zip(ids, metadatas):
+            if i in self.data:
+                self.data[i]["metadata"].update(m)
+
+
+class MockChromaClient:
+    def __init__(self) -> None:
+        self.collections: dict[str, MockCollection] = {}
+
+    def get_collection(self, name: str) -> MockCollection:
+        if name in self.collections:
+            return self.collections[name]
+        raise ValueError(f"Collection {name} not found")
+
+    def create_collection(self, name: str, metadata: dict | None = None) -> MockCollection:
+        col = MockCollection(name, metadata or {})
+        self.collections[name] = col
+        return col
+
+
+def test_ledger_and_archival(tmp_path: Path) -> None:
+    client = MockChromaClient()
 
     ledger_file = tmp_path / "ledger.json"
     ledger = IngestionLedger(ledger_file)
@@ -199,20 +257,25 @@ def test_ledger_and_archival(tmp_path: Path, monkeypatch) -> None:
     )
 
     # Initial ingestion so collection has data
-    run_incremental_ingestion([(doc_path, "2024", False)], settings, ledger_path=raw_dir / ".ledger.json", archive_dir=archive_dir)
+    run_incremental_ingestion(
+        [(doc_path, "2024", False)],
+        settings,
+        ledger_path=raw_dir / ".ledger.json",
+        archive_dir=archive_dir,
+        client=client,
+    )
 
-    success_archive = archive_superseded_document("rules-2024.md", raw_dir, archive_dir, settings)
+    success_archive = archive_superseded_document("rules-2024.md", raw_dir, archive_dir, settings, client=client)
     assert success_archive
     assert (archive_dir / "rules-2024.md").exists()
 
-    success_rollback = rollback_superseded_document("rules-2024.md", None, raw_dir, archive_dir, settings)
+    success_rollback = rollback_superseded_document("rules-2024.md", None, raw_dir, archive_dir, settings, client=client)
     assert success_rollback
     assert (raw_dir / "rules-2024.md").exists()
 
 
-def test_incremental_ingestion_lifecycle(tmp_path: Path, monkeypatch) -> None:
-    chroma_dir = tmp_path / "chroma_db_inc"
-    monkeypatch.setenv("CHROMA_PERSIST_DIR", str(chroma_dir))
+def test_incremental_ingestion_lifecycle(tmp_path: Path) -> None:
+    client = MockChromaClient()
 
     corpus_dir = tmp_path / "corpus"
     corpus_dir.mkdir()
@@ -239,12 +302,12 @@ def test_incremental_ingestion_lifecycle(tmp_path: Path, monkeypatch) -> None:
 
     # Run 1: initial ingestion
     docs = [(doc1, "2026", False)]
-    r1 = run_incremental_ingestion(docs, settings, ledger_path=ledger_path, archive_dir=archive_dir)
+    r1 = run_incremental_ingestion(docs, settings, ledger_path=ledger_path, archive_dir=archive_dir, client=client)
     assert r1.total_documents == 1
     assert r1.total_added > 0
 
     # Run 2: unchanged corpus -> zero embedded chunks!
-    r2 = run_incremental_ingestion(docs, settings, ledger_path=ledger_path, archive_dir=archive_dir)
+    r2 = run_incremental_ingestion(docs, settings, ledger_path=ledger_path, archive_dir=archive_dir, client=client)
     assert r2.total_documents == 1
     assert r2.total_embedded == 0
     assert r2.total_added == 0

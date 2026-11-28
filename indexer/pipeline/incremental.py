@@ -134,6 +134,7 @@ def run_incremental_ingestion(
     settings: IndexerSettings,
     ledger_path: Path | None = None,
     archive_dir: Path | None = None,
+    client: Any | None = None,
 ) -> IncrementalRunReport:
     """Execute incremental ingestion:
       - 0 embeddings for unchanged documents
@@ -148,7 +149,8 @@ def run_incremental_ingestion(
     archive_dir.mkdir(parents=True, exist_ok=True)
 
     ledger = IngestionLedger(ledger_path)
-    client = get_client(settings)
+    if client is None:
+        client = get_client(settings)
 
     # Ensure collection exists
     try:
@@ -320,9 +322,11 @@ def archive_superseded_document(
     corpus_dir: Path,
     archive_dir: Path,
     settings: IndexerSettings,
+    client: Any | None = None,
 ) -> bool:
     """Archive older superseded document version and update its Chroma metadata to superseded=True."""
-    client = get_client(settings)
+    if client is None:
+        client = get_client(settings)
     col = client.get_collection(settings.collection)
 
     src_file = corpus_dir / source_name
@@ -360,9 +364,11 @@ def rollback_superseded_document(
     corpus_dir: Path,
     archive_dir: Path,
     settings: IndexerSettings,
+    client: Any | None = None,
 ) -> bool:
     """Rollback demo: Restore archived version, revert superseded=False in Chroma, and remove candidate."""
-    client = get_client(settings)
+    if client is None:
+        client = get_client(settings)
     col = client.get_collection(settings.collection)
 
     archived_file = archive_dir / source_name
